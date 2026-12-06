@@ -4,14 +4,6 @@
     "note": "English locale for Tomi's Personal Life & Compatibility."
   },
   "ui": {
-    "siteTitle": "Personal Life",
-    "siteSubtitle": "A candid look at Tomi's everyday rhythm, values, and relationship status.",
-    "statusBadge": "Untaken • 0 Past Relationships",
-    "startButton": "Explore Compatibility Match →",
-    "friendStartButton": "Friendship Only Route 🤝",
-    "introTitle": "Personal Life & Everyday Rhythms",
-    "introBody": "A transparent snapshot of daily rhythms, values, and relationship status outside of software engineering and hardware labs.",
-    "introOk": "Explore Compatibility Match →",
     "friendNote": "Looking only for friendship? 🤝 If you simply want to connect as friends, study partners, or fellow builders, head over to the friends page!",
     "friendButton": "Connect as Friends 🤝",
     "next": "Next ➜",

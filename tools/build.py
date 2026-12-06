@@ -139,7 +139,52 @@ def render_cards(cards):
     return '\n'.join(out) + '\n'
 
 
-def expand_listing_tokens(content, cards):
+def render_cv_projects(content, cards, default_slugs):
+    known_slugs = {card['slug'] for card in cards}
+    unknown_slugs = set(default_slugs) - known_slugs
+    if unknown_slugs:
+        raise ValueError(f'unknown default CV projects: {", ".join(sorted(unknown_slugs))}')
+
+    options = []
+    entries = []
+    for card in cards:
+        slug = card['slug']
+        title = esc(card['title'])
+        target = f'cv-project-{slug}'
+        selected = slug in default_slugs
+        checked = ' checked' if selected else ''
+        hidden = '' if selected else ' hidden'
+        description = esc(card.get('cv_desc', card['desc']))
+        options.append(
+            f'<label><input type="checkbox" data-cv-target="{target}" data-cv-project{checked}> {title}</label>')
+        entries.append(f"""<div class="cv-entry" id="{target}"{hidden}>
+  <div class="cv-entry-heading"><strong><a href="https://tomiweb.pro/public/{slug}/">{title}</a></strong><span>{esc(card['date'])}</span></div>
+  <p>{description}</p>
+</div>""")
+
+    content = content.replace('<!-- %%CV_PROJECT_OPTIONS%% -->', '\n              '.join(options))
+    return content.replace('<!-- %%CV_PROJECT_ENTRIES%% -->', '\n              '.join(entries))
+
+
+def expand_listing_tokens(content, cards, featured_projects=(), cv_projects=()):
+    if '<!-- %%CV_PROJECT_ENTRIES%% -->' in content:
+        content = render_cv_projects(content, cards, cv_projects)
+    featured_marker = '<!-- %%FEATURED_PROJECT_CARDS%% -->'
+    if featured_marker in content:
+        by_slug = {card['slug']: card for card in cards}
+        featured_cards = []
+        for slug in featured_projects:
+            if slug not in by_slug:
+                raise ValueError(f'unknown featured project: {slug}')
+            card = by_slug[slug]
+            first_sentence, separator, _ = card['desc'].partition('. ')
+            description = first_sentence + ('.' if separator else '')
+            featured_cards.append(
+                f'          <a class="card project-item" href="/public/{slug}/">\n'
+                f'            <div class="card-title">{esc(card["title"])}</div>\n'
+                f'            <p class="card-desc">{esc(description)}</p>\n'
+                f'          </a>')
+        content = content.replace(featured_marker, '\n'.join(featured_cards).lstrip())
     if '%%' not in content:
         return content
     counts = {'N': len(cards)}
@@ -179,7 +224,8 @@ def render_page(rel, text, cards):
     if tm:
         body = body[:tm.start()]
     content = '\n' + body.strip('\n') + '\n'
-    content = expand_listing_tokens(content, cards)
+    content = expand_listing_tokens(
+        content, cards, meta.get('featured_projects', ()), meta.get('cv_projects', ()))
 
     top = (PART / 'doc-top.html').read_text()
     header = (PART / 'header.html').read_text().rstrip('\n') + '\n'

@@ -1,6 +1,6 @@
-<!-- page {"title": "About Tomi Yang (TomiWebPro) — Living Wikipedia &amp; CV", "description": "Living Wikipedia biographical article and modular CV for Tomi Yang (TomiWebPro). Information Engineering at TUM, builder of Cognithor, OpenBMCUI, and Stealthscale.", "nav": "about", "header_container": "container-wiki", "footer_container": "container-wiki", "footer_extra": ""} -->
+<!-- page {"title": "About Tomi Yang (TomiWebPro) — Living Wikipedia &amp; CV", "description": "Living Wikipedia biographical article and modular CV for Tomi Yang (TomiWebPro). Information Engineering at TUM, builder of Cognithor, OpenBMCUI, and Stealthscale.", "nav": "about", "cv_projects": ["cognithor", "openbmcui", "ects-tracker", "niqe"], "header_container": "container-wiki", "footer_container": "container-wiki", "footer_extra": ""} -->
 
-  <main class="container-wiki" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+  <main class="container-wiki wiki-profile" style="padding-top: 2.5rem; padding-bottom: 5rem;">
     <!-- Editorial Headline -->
     <div style="margin-bottom: 1.5rem;">
       <div class="editorial-eyebrow">Living Wikipedia • Biographical Article</div>
@@ -10,7 +10,9 @@
       </p>
     </div>
 
-    <p><a href="/private/core-values/">Explore Tomi's Core Values →</a></p>
+    <div class="wiki-related wiki-related--intro">
+      <a href="/private/core-values/">Read Tomi’s Core Values</a>
+    </div>
 
     <!-- Mini Jump Table of Contents -->
     <nav class="wiki-toc" aria-label="Table of Contents">
@@ -21,7 +23,6 @@
         <li><a href="#engineering">Systems, AI &amp; Engineering Work</a></li>
         <li><a href="#hardware">Entrepreneurship, Hardware &amp; Field Notes</a></li>
         <li><a href="#homelab">Infrastructure &amp; Homelab</a></li>
-        <li><a href="#timeline">Chronological Systems &amp; Milestones Timeline</a></li>
         <li><a href="#cv-builder">Modular CV Self-Checkout</a></li>
       </ol>
     </nav>
@@ -34,18 +35,43 @@
         <section id="overview">
           <h2>1. Overview &amp; Philosophy</h2>
           <p>
-            <strong>Zixuan "Tomi" Yang</strong> (born June 1, 2008, in Kunming, Yunnan, China), known online as <strong>TomiWebPro</strong>, is a software and systems engineer and B.Sc. Information Engineering student at the <a href="https://www.tum.de" target="_blank" rel="noopener noreferrer">Technical University of Munich (TUM)</a><sup class="wiki-cite" data-ref="ref-1">[1]</sup>. He also serves as Deputy Head of Technology at GoodIdeas, where he oversees web platform architecture alongside the CTO.
+            <strong>Zixuan "Tomi" Yang</strong> (born June 1, 2008, in Kunming, Yunnan, China), known online as <strong>TomiWebPro</strong>, is a software and systems engineer and B.Sc. Information Engineering student at the Technical University of Munich (TUM)<sup class="wiki-cite"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup>. He also serves as Deputy Head of Technology at GoodIdeas, where he oversees web platform architecture alongside the CTO.
           </p>
           <p>
             Tomi's engineering work centers on high-leverage software primitives: multi-autonomous agent orchestration harnesses, baseboard management controller (BMC) automation via DMTF Redfish for datacenter server racks, DPI-resistant mesh networking, and local-first software architectures. His design philosophy favors zero-dependency stacks, strict protocol transparency, and automated feedback loops over marketing abstractions.
           </p>
+          <figure class="wiki-guide">
+            <figcaption>Engineering focus</figcaption>
+            <ul class="wiki-guide-topics" role="list">
+              <li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="m18 13 14 23 14-23M18 13h28"/><circle cx="18" cy="13" r="6"/><circle cx="46" cy="13" r="6"/><circle cx="32" cy="36" r="6"/></svg><span>Agent orchestration</span></li>
+              <li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="11" y="6" width="42" height="36" rx="4"/><path d="M11 18h42M11 30h42M19 12h2m-2 12h2m-2 12h2m13-24h11m-11 12h11m-11 12h11"/></svg><span>Server automation</span></li>
+              <li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="m32 5 19 10v18L32 43 13 33V15Zm0 0v38M13 15l38 18M51 15 13 33"/></svg><span>Mesh networking</span></li>
+              <li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><ellipse cx="32" cy="11" rx="19" ry="6"/><path d="M13 11v26a19 6 0 0 0 38 0V11M13 24a19 6 0 0 0 38 0"/></svg><span>Local-first software</span></li>
+            </ul>
+          </figure>
         </section>
 
         <!-- Section 2: Education -->
         <section id="education">
           <h2>2. Early Life &amp; International Education</h2>
+          <figure class="wiki-guide wiki-guide--blue">
+            <figcaption>Education across three countries</figcaption>
+            <svg class="wiki-guide-route" viewBox="0 0 600 38" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M60 19h480" stroke-dasharray="4 5"/>
+              <circle cx="60" cy="19" r="5"/><circle cx="180" cy="19" r="5"/>
+              <circle cx="300" cy="19" r="5"/><circle cx="420" cy="19" r="5"/>
+              <circle cx="540" cy="19" r="5"/>
+            </svg>
+            <ol class="wiki-guide-places" role="list">
+              <li><span>Early years</span><strong>Kunming</strong></li>
+              <li><span>From 2016</span><strong>Budapest</strong></li>
+              <li><span>2021–2023</span><strong>Kunming and Chengdu</strong></li>
+              <li><span>2023–2026</span><strong>Budapest</strong></li>
+              <li><span>From 2026</span><strong>TUM Heilbronn</strong></li>
+            </ol>
+          </figure>
           <p>
-            Born in Kunming, China, Tomi grew up troubleshooting household electronics for his grandparents and learning programming via Apple Swift Playgrounds on iPad. His mother worked for an international enterprise and later Bayer, which brought frequent international travel from an early age<sup class="wiki-cite" data-ref="ref-2">[2]</sup>.
+            Born in Kunming, China, Tomi grew up troubleshooting household electronics for his grandparents and learning programming via Apple Swift Playgrounds on iPad. His mother worked for an international enterprise and later Bayer, which brought frequent international travel from an early age<sup class="wiki-cite"><a href="#ref-2" aria-label="Reference 2">[2]</a></sup>.
           </p>
           <p>
             In 2016, at age 9, Tomi relocated with his mother to Budapest, Hungary, where the family obtained Hungarian permanent residency. He spent two years in a local Hungarian primary school — placed back from Grade 3 into Grade 2 to learn Hungarian — before transferring to The British International School Budapest (BISB), advancing directly from Grade 3 into Year 7.
@@ -61,7 +87,7 @@
 
           <h3>Return to BISB, Budapest (2023–2026)</h3>
           <p>
-            Tomi returned to Budapest in 2023 following Chinese regulatory shifts around international A-Level schools. At BISB he completed 13 IGCSE subjects and the full International Baccalaureate Diploma Programme (IBDP), earning a total score of 37 / 45 (Physics HL 7, Computer Science SL 7, Economics HL 6, Mathematics AA HL 5; Extended Essay in Physics/CS evaluating neural image quality assessment comparing DLSS and FSR). He also acted as a cross-border hardware supplier from China for the school robotics club, sourcing microcontrollers and components for engineering projects.
+            Tomi returned to Budapest in 2023 following Chinese regulatory shifts around international A-Level schools. At BISB he completed 13 IGCSE subjects and the full International Baccalaureate Diploma Programme (IBDP), earning a total score of 37 / 45 (Physics HL 7, <span id="pchess-origin">Computer Science SL 7</span>, Economics HL 6, Mathematics AA HL 5; <span id="niqe-origin">Extended Essay in Physics/CS evaluating neural image quality assessment comparing DLSS and FSR</span>). He also acted as a cross-border hardware supplier from China for the school robotics club, sourcing microcontrollers and components for engineering projects.
           </p>
 
           <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0;">
@@ -88,87 +114,28 @@
 
           <h3 id="tum-remote">TUM Matriculation &amp; Remote Pacing (Fall 2026 – Present)</h3>
           <p>
-            Tomi matriculated at TUM in September 2026 for the B.Sc. in Information Engineering (curriculum spanning cyber-physical systems, distributed systems, and mathematics). While navigating German student visa processing delays in late 2026, he declined an academic deferral and instead studied remotely from Budapest — rigorously pacing ECTS study-hour benchmarks from home using his self-built <a href="/public/ects-tracker/">ECTS Tracker</a> while making periodic short trips to Heilbronn for faculty sessions and lecture notes<sup class="wiki-cite" data-ref="ref-5">[5]</sup>.
+            Tomi matriculated at TUM in September 2026 for the B.Sc. in Information Engineering (curriculum spanning cyber-physical systems, distributed systems, and mathematics). While navigating German student visa processing delays in late 2026, he declined an academic deferral and instead studied remotely from Budapest — rigorously pacing ECTS study-hour benchmarks from home using his self-built <span id="ects-origin">ECTS Tracker</span> while making periodic short trips to Heilbronn for faculty sessions and lecture notes<sup class="wiki-cite"><a href="#ref-5" aria-label="Reference 5">[5]</a></sup>.
           </p>
+          <div class="wiki-related">
+            <a href="/public/ects-tracker/">ECTS Tracker project</a>
+          </div>
         </section>
 
         <!-- Section 3: Engineering Work -->
         <section id="engineering">
           <h2>3. Systems, AI &amp; Engineering Work</h2>
+          <!-- Preserve incoming links from individual project pages. -->
+          <span id="cognithor-origin"></span>
+          <span id="stealthscale-origin"></span>
+          <span id="studyking-origin"></span>
+          <span id="activelearn-origin"></span>
+          <span id="pixelquest-origin"></span>
           <p>
-            Tomi has initiated, authored, or co-maintained 9 standalone open-source software projects across artificial intelligence, mesh networking, hardware interfaces, and utilities:
+            Tomi’s portfolio includes %%N%% open-source projects across AI, systems, and developer tools.
           </p>
-
-          <div id="cognithor-origin">
-            <h3>Cognithor (Multi-Autonomous Agent Harness)</h3>
-            <p>
-              In January 2026, inspired by early agent frameworks, Tomi co-developed <strong>Cognithor</strong> with a German collaborator (<a href="/public/connection/alex8791-cyber/">Alex8791-cyber →</a>). Reaching over 100,000 lines of modular Python, the system incorporates long-term episodic memory, computer-use automation, and multi-agent coordination. Notably, the framework enabled open-weights Qwen 30B to solve approximately <strong>30% of ARC-AGI-3 benchmark tasks</strong>, outperforming published Claude Opus 4.7 approaches<sup class="wiki-cite" data-ref="ref-3">[3]</sup>. The project earned 150+ organic GitHub stars.
-              <br><a href="/public/cognithor/">Explore Cognithor Project Page →</a>
-            </p>
-          </div>
-
-          <div id="stealthscale-origin">
-            <h3>Stealthscale (Undetectable Mesh Networking)</h3>
-            <p>
-              Developed in October 2026 after experiencing severe firewall restrictions during travel to China, <strong>Stealthscale</strong> builds upon Tailscale and Headscale primitives. It encapsulates WireGuard packets within authentic TLS 1.3/HTTP/2 frames, adding randomized padding and timing jitter to defeat deep packet inspection (DPI) and traffic analysis.
-              <br><a href="/public/stealthscale/">Explore Stealthscale Project Page →</a>
-            </p>
-          </div>
-
-          <div id="compal-taiwan">
-            <h3>OpenBMCUI (Redfish &amp; BMC Automation)</h3>
-            <p>
-              In September 2026, following visits to Compal's server testing laboratory in Taiwan, Tomi created <strong>OpenBMCUI</strong>. The tool integrates DMTF Redfish REST APIs with an LLM orchestration engine to automate bare-metal server operating system installation, driver compilation, and InfiniBand bandwidth qualification.
-              <br><a href="/public/openbmcui/">Explore OpenBMCUI Project Page →</a>
-            </p>
-          </div>
-
-          <div id="studyking-origin">
-            <h3>StudyKing (Adaptive Learning Assistant)</h3>
-            <p>
-              Launched in March 2026 during IB exam preparation as a replacement for platforms like Preply, <strong>StudyKing</strong> is an autonomous multimodal tutoring system developed continuously via 24/7 AI coding agents (initially DeepSeek) with daily commits. It ingests PDFs, lecture audio and video, slides, photos, and prompts, converting them into structured presentations, explanations, and progress-tracked quizzes for university STEM courses.
-              <br><a href="/public/studyking/">Explore StudyKing Project Page →</a>
-            </p>
-          </div>
-
-          <div id="ects-origin">
-            <h3>ECTS Tracker (Local-First Flutter Application)</h3>
-            <p>
-              Built in November 2026 in Budapest to pace remote TUM ECTS study-hour targets during the visa delay period, <strong>ECTS Tracker</strong> is a local-first mobile and desktop application written in Flutter (Dart) using Riverpod for reactive state management and Drift (SQLite) for zero-latency local persistence. It translates European Credit Transfer System (ECTS) credit quotas into daily and weekly study-hour pacing benchmarks, and has been shared with TUM classmates.
-              <br><a href="/public/ects-tracker/">Explore ECTS Tracker Project Page →</a>
-            </p>
-          </div>
-
-          <div id="pchess-origin">
-            <h3>PChess (Stockfish Engine &amp; LLM Coach)</h3>
-            <p>
-              Developed as Tomi's IB Computer Science Internal Assessment (earning a Grade 7), <strong>PChess</strong> uses Stockfish to identify critical tactical swings in PGN game logs, then prompts an LLM coach to explain the conceptual positional motifs rather than merely displaying engine lines.
-              <br><a href="/public/pchess/">Explore PChess Project Page →</a>
-            </p>
-          </div>
-
-          <div id="niqe-origin">
-            <h3>NIQE Modernized Fork</h3>
-            <p>
-              Authored in March 2025 for his IB Extended Essay, this project upgraded the 2014 MATLAB/Python Natural Image Quality Evaluator to modern Python 3.11+ and OpenCV, using Natural Scene Statistics (NSS) to evaluate visual fidelity in NVIDIA DLSS vs AMD FSR upscaling.
-              <br><a href="/public/niqe/">Explore NIQE Fork Project Page →</a>
-            </p>
-          </div>
-
-          <div id="activelearn-origin">
-            <h3>ActiveLearnBypass</h3>
-            <p>
-              Created in June 2024, this concurrent Python tool automated parallel retrieval of unauthenticated high-resolution textbook page images and losslessly compiled them into offline PDFs.
-              <br><a href="/public/activelearn-bypass/">Explore ActiveLearnBypass Project Page →</a>
-            </p>
-          </div>
-
-          <div id="pixelquest-origin">
-            <h3>PixelQuest (Bilingual 2D Pixel Platformer)</h3>
-            <p>
-              Built in November 2026, <strong>PixelQuest</strong> is a bilingual (English/Mandarin) 2D procedural pixel platformer in Java 17 and libGDX, assembled in a single overnight AI-assisted sprint as an architectural reference for a TUM Fundamentals of Programming team project. It was kept strictly separate from the group coursework submission to uphold academic integrity, with plans for a public App Store release.
-              <br><a href="/public/pixelquest/">Explore PixelQuest Project Page →</a>
-            </p>
+          <div class="wiki-related">
+            <a href="/public/">Browse all projects</a>
+            <a id="timeline" href="/public/#timeline">Systems and research timeline</a>
           </div>
         </section>
 
@@ -182,7 +149,7 @@
           <ul>
             <li id="goodideas-origin">
               <strong>GoodIdeas — Deputy Head of Technology (Nov 2026 – Present):</strong><br>
-              Recruited by the CEO, a fellow TUM classmate, to serve as Deputy Head of Technology alongside the CTO. Oversees web platform architecture in exchange for API token allocations<sup class="wiki-cite" data-ref="ref-6">[6]</sup>.
+              Recruited by the CEO, a fellow TUM classmate, to serve as Deputy Head of Technology alongside the CTO. Oversees web platform architecture in exchange for API token allocations<sup class="wiki-cite"><a href="#ref-6" aria-label="Reference 6">[6]</a></sup>.
             </li>
             <li>
               <strong>NASA Space Apps Hackathon Budapest (2024, Year 12) — 2nd Place:</strong><br>
@@ -190,8 +157,18 @@
             </li>
             <li id="compal-taiwan">
               <strong>Taiwan Compal Laboratory &amp; Computex 2026 (June 2026):</strong><br>
-              Visited Compal Electronics server testing facilities in Taiwan alongside Computex 2026. Spent four days inside the testing floor observing motherboard qualification and high-density GPU server cluster testing (including NVIDIA B300 hardware). Observing engineers conduct repetitive manual and scripted validation workflows — network boot setup, OS provisioning, driver compilation, and InfiniBand bandwidth qualification — directly inspired Tomi to develop the open-source OpenBMCUI orchestration tool<sup class="wiki-cite" data-ref="ref-6">[6]</sup>.
-              <br><a href="/public/openbmcui/">Explore OpenBMCUI Project Page →</a>
+              Visited Compal Electronics server testing facilities in Taiwan alongside Computex 2026. Spent four days inside the testing floor observing motherboard qualification and high-density GPU server cluster testing (including NVIDIA B300 hardware). Observing engineers conduct repetitive manual and scripted validation workflows — network boot setup, OS provisioning, driver compilation, and InfiniBand bandwidth qualification — directly inspired Tomi to develop the open-source OpenBMCUI orchestration tool<sup class="wiki-cite"><a href="#ref-6" aria-label="Reference 6">[6]</a></sup>.
+              <figure class="wiki-guide wiki-guide--amber">
+                <figcaption>From lab visit to project</figcaption>
+                <div class="wiki-guide-flow">
+                  <div><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="11" y="6" width="42" height="36" rx="4"/><path d="M11 18h42M11 30h42M19 12h2m-2 12h2m-2 12h2m13-24h11m-11 12h11m-11 12h11"/></svg><span>Server testing at Compal</span></div>
+                  <svg class="wiki-guide-connector" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><path d="M3 10h32m-7-6 7 6-7 6"/></svg>
+                  <div><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="8" y="7" width="48" height="28" rx="4"/><path d="m19 16 6 5-6 5m12 0h12M32 35v7m-12 0h24"/></svg><span>Automation with OpenBMCUI</span></div>
+                </div>
+              </figure>
+              <div class="wiki-related">
+                <a href="/public/openbmcui/">OpenBMCUI project</a>
+              </div>
             </li>
             <li>
               <strong>Hungarian CanSat Space Project &amp; Robotics Sourcing:</strong><br>
@@ -210,153 +187,110 @@
           <p>
             Tomi operates a dedicated bare-metal virtualization cluster at home in Budapest:
           </p>
+          <figure class="wiki-guide wiki-guide--plum">
+            <figcaption>How the homelab is used</figcaption>
+            <div class="wiki-guide-infra">
+              <div class="wiki-guide-infra-host"><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="11" y="6" width="42" height="36" rx="4"/><path d="M11 18h42M11 30h42M19 12h2m-2 12h2m-2 12h2m13-24h11m-11 12h11m-11 12h11"/></svg><strong>Bare-metal cluster</strong></div>
+              <svg class="wiki-guide-branch" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path d="M100 0v13H50v17m50-17h50v17"/>
+              </svg>
+              <div><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="7" y="12" width="21" height="24" rx="3"/><rect x="36" y="12" width="21" height="24" rx="3"/><path d="M7 19h21m8 0h21M14 26h7m22 0h7"/></svg><strong>Proxmox VE</strong><span>Virtual machines and LXC</span></div>
+              <div><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="m32 5 19 10v18L32 43 13 33V15Zm0 0v38M13 15l38 18M51 15 13 33"/></svg><strong>k3s</strong><span>Self-hosted services</span></div>
+            </div>
+          </figure>
           <ul>
             <li><strong>Hypervisor:</strong> Proxmox VE managing isolated LXC containers and QEMU KVM virtual machines with PCIe GPU passthrough for local quantized inference.</li>
             <li><strong>Container Orchestration:</strong> Multi-node lightweight k3s Kubernetes cluster running declarative self-hosted services, reverse proxies, and internal tooling.</li>
             <li id="silcia-compute">
               <strong>Silcia Parameter-Efficiency Compute Contribution (Jun–Jul 2026):</strong><br>
-              In June–July 2026, Tomi allocated bare-metal GPU compute from his Budapest Proxmox/k3s homelab to an independent Indian AI researcher specializing in tensor optimization and sub-100M parameter architectures, enabling the training of a compact model<sup class="wiki-cite" data-ref="ref-4">[4]</sup>.
+              In June–July 2026, Tomi allocated bare-metal GPU compute from his Budapest Proxmox/k3s homelab to an independent Indian AI researcher specializing in tensor optimization and sub-100M parameter architectures, enabling the training of a compact model<sup class="wiki-cite"><a href="#ref-4" aria-label="Reference 4">[4]</a></sup>.
             </li>
           </ul>
         </section>
 
-        <!-- Section 6: Chronological Systems & Milestones Timeline -->
-        <section id="timeline">
-          <h2>6. Chronological Systems &amp; Milestones Timeline</h2>
-          <p>
-            An interactive timeline tracing software releases, laboratory visits, academic milestones, and international competitions:
-          </p>
-          <div id="interactive-timeline"></div>
-        </section>
-
-        <!-- Section 7: Modular CV Builder ("Self-Checkout") -->
+        <!-- Section 6: Modular CV Builder ("Self-Checkout") -->
         <section id="cv-builder" class="cv-builder-container">
           <div class="cv-builder-header">
-            <h3>7. Modular CV Self-Checkout Builder</h3>
-            <p class="muted small" style="margin-bottom: 0;">
-              Customize which modules appear in the generated resume below. Check or uncheck sections to generate a tailored, professional single- or two-page CV, then export directly to vector PDF.
-            </p>
+            <h3>6. Modular CV Builder</h3>
+            <p class="muted small">Choose the sections and projects for your A4 PDF.</p>
           </div>
 
-          <!-- Module Toggles -->
           <div class="cv-modules-grid">
-            <label class="cv-module-toggle">
-              <input type="checkbox" id="mod-edu" checked>
-              <div class="cv-module-info">
-                <strong>Education &amp; Academics</strong>
-                <span>TUM Information Engineering, BISB IBDP (37/45), Malvern IGCSE, SAT &amp; IELTS</span>
-              </div>
-            </label>
-
-            <label class="cv-module-toggle">
-              <input type="checkbox" id="mod-ai" checked>
-              <div class="cv-module-info">
-                <strong>AI &amp; Agent Systems</strong>
-                <span>Cognithor (100k LoC, ARC-AGI-3, 150★), StudyKing adaptive tutoring</span>
-              </div>
-            </label>
-
-            <label class="cv-module-toggle">
-              <input type="checkbox" id="mod-sys" checked>
-              <div class="cv-module-info">
-                <strong>Systems, Networking &amp; Hardware</strong>
-                <span>OpenBMCUI (Redfish automation), Stealthscale (mesh DPI bypass), Proxmox Homelab</span>
-              </div>
-            </label>
-
-            <label class="cv-module-toggle">
-              <input type="checkbox" id="mod-tools" checked>
-              <div class="cv-module-info">
-                <strong>Applied Software &amp; Research</strong>
-                <span>ECTS Tracker (Flutter/Drift), PChess (Stockfish IA), NIQE Fork, ActiveLearnBypass</span>
-              </div>
-            </label>
-
-            <label class="cv-module-toggle">
-              <input type="checkbox" id="mod-honors" checked>
-              <div class="cv-module-info">
-                <strong>Competitions &amp; Field Notes</strong>
-                <span>NASA Hackathon 2nd Place, CanSat space probe, Compal Taiwan tour, Youth Honors</span>
-              </div>
-            </label>
+            <label class="cv-module-toggle"><input type="checkbox" data-cv-target="block-edu" checked> Education</label>
+            <label class="cv-module-toggle"><input type="checkbox" data-cv-target="block-experience" checked> Engineering experience</label>
+            <label class="cv-module-toggle"><input type="checkbox" data-cv-target="block-projects" checked> Projects</label>
+            <label class="cv-module-toggle"><input type="checkbox" data-cv-target="block-honors" checked> Honors &amp; activities</label>
           </div>
 
-          <!-- Live Dynamic Resume Preview -->
+          <details class="cv-project-picker no-print">
+            <summary>Choose projects</summary>
+            <fieldset aria-label="Projects to include in the PDF">
+              <!-- %%CV_PROJECT_OPTIONS%% -->
+            </fieldset>
+          </details>
+
           <div class="cv-preview-paper" id="cv-preview-target">
-            <div style="border-bottom: 2px solid #111111; padding-bottom: 0.75rem; margin-bottom: 1.25rem;">
-              <h1 style="font-size: 1.85rem; margin: 0 0 0.25rem; color: #111111;">Zixuan (Tomi) Yang</h1>
-              <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #444444;">
-                Heilbronn &amp; Budapest • Email: tomiwebpro@gmail.com • Web: https://tomiweb.pro • GitHub: TomiWebPro
+            <header class="cv-resume-header">
+              <h1>Zixuan (Tomi) Yang</h1>
+              <div class="cv-resume-role">Information Engineering Student</div>
+              <div class="cv-resume-contact">
+                <a href="mailto:tomiwebpro@gmail.com">tomiwebpro@gmail.com</a>
               </div>
-              <div style="font-size: 0.88rem; margin-top: 0.4rem; color: #222222;">
-                B.Sc. Information Engineering student at Technical University of Munich (TUM). Systems engineer specializing in autonomous LLM harnesses, baseboard BMC server automation, and stealth mesh networking.
-              </div>
-            </div>
+            </header>
 
-            <!-- Block: Education -->
-            <div id="block-edu" class="cv-section-block">
+            <section id="block-edu" class="cv-section-block">
               <h2>Education</h2>
-              <div>
-                <strong>Technical University of Munich (TUM)</strong> — B.Sc. Information Engineering <em>(Heilbronn, 2026 – 2029 Expected)</em><br>
-                <strong>The British International School Budapest (BISB)</strong> — International Baccalaureate (IBDP) <em>(2023 – 2026)</em><br>
-                <span class="small" style="color: #444444;">Total Score: 37/45 • Physics HL 7, Computer Science SL 7, Economics HL 6, Mathematics HL 5 • Extended Essay in Image Quality Assessment</span><br>
-                <strong>Malvern College Chengdu</strong> — IGCSE <em>(2022 – 2023)</em><br>
-                <span class="small" style="color: #444444;">Academic Merit Scholarship (100,000 CNY/year) • A* (9) in Physics, Chemistry, Biology, CS; A* in Math, Business</span><br>
-                <span class="small" style="color: #444444;">Standardized: IELTS Academic 8.0 • SAT Math 720 / English 560 • German ÖSD A2</span>
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>Technical University of Munich</strong><span>2026–2029 expected</span></div>
+                <p>B.Sc. Information Engineering, Campus Heilbronn</p>
               </div>
-            </div>
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>The British International School Budapest</strong><span>2023–2026</span></div>
+                <p>International Baccalaureate, 37/45. Physics HL 7, Computer Science SL 7, Economics HL 6.</p>
+              </div>
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>Malvern College Chengdu</strong><span>2022–2023</span></div>
+                <p>IGCSE. Academic Merit Scholarship of 100,000 CNY per year.</p>
+              </div>
+              <p class="cv-credentials">IELTS Academic 8.0 · SAT Math 720 · ÖSD German A2</p>
+            </section>
 
-            <!-- Block: AI Systems -->
-            <div id="block-ai" class="cv-section-block">
-              <h2>AI &amp; Agent Systems</h2>
-              <div>
-                <strong>Cognithor — Autonomous Multi-Agent Framework</strong> <em>(100k+ LoC Python, 150★ GitHub)</em><br>
-                <span class="small" style="color: #444444;">Co-developed modular LLM harness with episodic vector memory, computer-use UI automation, and sandbox execution. Solved ~30% of ARC-AGI-3 reasoning tasks with Qwen 30B, surpassing Claude Opus 4.7 baselines.</span><br>
-                <strong>StudyKing — Adaptive AI Learning Assistant</strong> <em>(Python, FastAPI)</em><br>
-                <span class="small" style="color: #444444;">Engineered an adaptive STEM learning companion that translates university course syllabi into prerequisite mastery graphs with tailored automated practice problems.</span>
+            <section id="block-experience" class="cv-section-block">
+              <h2>Engineering Experience</h2>
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>GoodIdeas · Deputy Head of Technology</strong><span>Nov 2026–present</span></div>
+                <p>Oversee web platform architecture alongside the CTO.</p>
               </div>
-            </div>
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>Homelab · Infrastructure and research compute</strong></div>
+                <p>Operate a Proxmox and k3s cluster with GPU passthrough. Contributed GPU compute to train a compact model for the Silcia research collaboration.</p>
+              </div>
+            </section>
 
-            <!-- Block: Systems & Hardware -->
-            <div id="block-sys" class="cv-section-block">
-              <h2>Systems, Networking &amp; Hardware</h2>
-              <div>
-                <strong>OpenBMCUI — Next-Gen Server BMC Orchestration</strong> <em>(Redfish API, OpenBMC, Python)</em><br>
-                <span class="small" style="color: #444444;">Inspired by testing lab workflows at Compal (Taiwan); connects DMTF Redfish REST APIs with LLM tool calling to automate server OS provisioning, driver installation, and InfiniBand bandwidth testing.</span><br>
-                <strong>Stealthscale — DPI-Resistant Self-Hosted Mesh Network</strong> <em>(WireGuard, Headscale, Go)</em><br>
-                <span class="small" style="color: #444444;">Built a self-hosted mesh network disguising encrypted peer-to-peer tunnels within authentic TLS 1.3 web sessions and randomized padding, defeating deep packet inspection.</span><br>
-                <strong>Homelab Virtualization Cluster</strong> <em>(Proxmox VE, k3s, Docker, ZFS)</em><br>
-                <span class="small" style="color: #444444;">Maintains multi-node hypervisor cluster with GPU passthrough for local quantized LLM serving; contributed compute to Silcia parameter-efficient training research.</span>
-              </div>
-            </div>
+            <section id="block-projects" class="cv-section-block">
+              <h2>Selected Projects</h2>
+              <!-- %%CV_PROJECT_ENTRIES%% -->
+            </section>
 
-            <!-- Block: Applied Software -->
-            <div id="block-tools" class="cv-section-block">
-              <h2>Applied Software &amp; Research</h2>
-              <div>
-                <strong>ECTS Tracker</strong> — Local-first Flutter app (Riverpod + Drift/SQLite) converting university credits to weekly study hour targets.<br>
-                <strong>PChess</strong> — Stockfish tactical puzzle extractor with conversational LLM tutor (IB Computer Science IA, Grade 7).<br>
-                <strong>NIQE Modernized Fork</strong> — Modernized Python 3.11+ implementation of Natural Image Quality Evaluator used in DLSS vs FSR upscaling research.<br>
-                <strong>ActiveLearnBypass</strong> — High-throughput parallel scraping and PDF compilation pipeline for digital textbooks.
+            <section id="block-honors" class="cv-section-block">
+              <h2>Honors &amp; Activities</h2>
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>NASA Space Apps Hackathon · 2nd of 18 teams</strong><span>2024</span></div>
+                <p>Led a team building an assistant to retrieve and summarize NASA mission logs in the Budapest regional competition.</p>
               </div>
-            </div>
-
-            <!-- Block: Honors -->
-            <div id="block-honors" class="cv-section-block">
-              <h2>Honors &amp; Field Notes</h2>
-              <div>
-                • <strong>NASA Space Apps Hackathon Budapest (2024):</strong> 2nd Place (18 teams) for AI agentic mission log and aerospace document retrieval.<br>
-                • <strong>Hungarian CanSat Space Project:</strong> Atmospheric probe telemetry, microcontrollers, and hardware component sourcing.<br>
-                • <strong>Academic Merit Scholarship:</strong> 100,000 CNY/year merit award at Malvern College Chengdu.<br>
-                • <strong>Early Youth Honors:</strong> IPhO Bronze Award (youth physics, 2021); Chinese National Youth Python Certificates (Levels 1–3).
+              <div class="cv-entry">
+                <div class="cv-entry-heading"><strong>Hungarian CanSat Project</strong></div>
+                <p>Programmed the microcontroller and integrated sensors and radio telemetry for a balloon-launched atmospheric probe.</p>
               </div>
-            </div>
+              <div class="cv-entry">
+                <p><strong>Youth honors</strong> · Youth Physics Olympiad Bronze and Chinese National Youth Python Certificates, Levels 1–3.</p>
+              </div>
+            </section>
           </div>
 
-          <!-- Actions -->
           <div class="action-row">
-            <button class="btn btn-primary" id="btn-print-cv">Download Selected as PDF (A4) 📄</button>
-            <button class="btn btn-secondary" id="btn-select-all">Select All Modules</button>
+            <button type="button" class="btn btn-primary" id="btn-print-cv">Download selected CV as PDF</button>
+            <button type="button" class="btn btn-secondary" id="btn-select-all">Select all</button>
           </div>
         </section>
 
@@ -364,7 +298,7 @@
         <section class="wiki-references">
           <h3>References &amp; Diary Context</h3>
           <ol class="references-list">
-            <li id="ref-1">TUM Campus Heilbronn Matriculation &amp; Academic Dossier, Technical University of Munich, 2026.</li>
+            <li id="ref-1">TUM Campus Heilbronn Matriculation &amp; Academic Dossier, <a href="https://www.tum.de" target="_blank" rel="noopener noreferrer">Technical University of Munich</a>, 2026.</li>
             <li id="ref-2">International Baccalaureate Organization Diploma Transcript, Candidate 003788-0042, British International School Budapest, July 2026.</li>
             <li id="ref-3">Cognithor Benchmark Log: ARC-AGI-3 Evaluation on Qwen 30B, Open-Weights Agent Pipeline Archive, Jan 2026.</li>
             <li id="ref-4">Silcia Sub-100M Parameter Model Research Collaboration &amp; Compute Contribution Logs, Jun–Jul 2026.</li>
@@ -451,65 +385,53 @@
   <!-- Script for Modular CV Self-Checkout & Print Trigger -->
   <script>
     (function () {
-      const toggles = {
-        'mod-edu': 'block-edu',
-        'mod-ai': 'block-ai',
-        'mod-sys': 'block-sys',
-        'mod-tools': 'block-tools',
-        'mod-honors': 'block-honors'
-      };
-
-      Object.keys(toggles).forEach(modId => {
-        const chk = document.getElementById(modId);
-        const targetBlock = document.getElementById(toggles[modId]);
-        if (chk && targetBlock) {
-          chk.addEventListener('change', () => {
-            targetBlock.style.display = chk.checked ? 'block' : 'none';
-          });
-        }
-      });
-
-      document.getElementById('btn-select-all').addEventListener('click', () => {
-        Object.keys(toggles).forEach(modId => {
-          const chk = document.getElementById(modId);
-          const targetBlock = document.getElementById(toggles[modId]);
-          if (chk && targetBlock) {
-            chk.checked = true;
-            targetBlock.style.display = 'block';
-          }
-        });
-      });
-
-      const printCV = () => {
-        window.print();
-      };
-
-      document.getElementById('btn-print-cv').addEventListener('click', printCV);
-      document.getElementById('infobox-download-cv').addEventListener('click', () => {
-        // Ensure all modules are checked for full CV export
-        document.getElementById('btn-select-all').click();
-        printCV();
-      });
-
-      // Hover popover on inline citations
-      const cites = document.querySelectorAll('.wiki-cite');
-      cites.forEach(cite => {
-        cite.addEventListener('click', () => {
-          const refId = cite.getAttribute('data-ref');
-          const refElem = document.getElementById(refId);
-          if (refElem) {
-            refElem.scrollIntoView({ behavior: 'smooth' });
-            refElem.style.backgroundColor = 'var(--gold-surface)';
-            setTimeout(() => { refElem.style.backgroundColor = ''; }, 2000);
-          }
-        });
-      });
-
-      // Boot Interactive Timeline
-      if (document.getElementById('interactive-timeline') && typeof TimelineComponent !== 'undefined') {
-        new TimelineComponent('interactive-timeline');
+      if (location.hash === '#timeline') {
+        location.replace(document.getElementById('timeline').href);
+        return;
       }
+
+      const builder = document.getElementById('cv-builder');
+      const toggles = Array.from(builder.querySelectorAll('[data-cv-target]'));
+      const projectToggles = toggles.filter(toggle => toggle.hasAttribute('data-cv-project'));
+      const projectSection = document.getElementById('block-projects');
+      const projectHeading = projectSection.querySelector('h2');
+
+      function syncCV() {
+        for (const toggle of toggles) {
+          document.getElementById(toggle.dataset.cvTarget).hidden = !toggle.checked;
+        }
+        projectSection.hidden ||= !projectToggles.some(toggle => toggle.checked);
+        projectHeading.textContent = projectToggles.every(toggle => toggle.checked) ? 'Projects' : 'Selected Projects';
+      }
+
+      function selectAll() {
+        for (const toggle of toggles) toggle.checked = true;
+        syncCV();
+      }
+
+      builder.addEventListener('change', syncCV);
+      document.getElementById('btn-select-all').addEventListener('click', selectAll);
+      syncCV();
+
+      function printCV(full) {
+        const previousTitle = document.title;
+        const previousSelection = full ? toggles.map(toggle => toggle.checked) : null;
+        if (full) selectAll();
+        document.title = 'Zixuan (Tomi) Yang - CV';
+        document.body.classList.add('cv-export');
+        window.addEventListener('afterprint', () => {
+          document.body.classList.remove('cv-export');
+          document.title = previousTitle;
+          if (previousSelection) {
+            toggles.forEach((toggle, index) => { toggle.checked = previousSelection[index]; });
+            syncCV();
+          }
+        }, { once: true });
+        window.print();
+      }
+
+      document.getElementById('btn-print-cv').addEventListener('click', () => printCV(false));
+      document.getElementById('infobox-download-cv').addEventListener('click', () => printCV(true));
     })();
   </script>
-  <script src="/assets/js/timeline.js"></script>
 <!-- /page-tail -->

@@ -1,50 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Personal Life — Tomi Yang</title>
-<link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Life — Tomi Yang</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="page-wrap">
-  <header class="compat-top-nav">
-    <a class="compat-back" href="/">← tomiweb.pro</a>
-    <div class="status-badge">
-      <span class="status-dot"></span>
-      <span id="statusBadgeText">Untaken • 0 Past Relationships</span>
-    </div>
-  </header>
+  <div class="page-wrap">
+    <header class="compat-top-nav">
+      <a class="compat-back" href="/">← tomiweb.pro</a>
+    </header>
 
-  <div class="hero-dossier" id="heroDossier">
-    <h1 id="siteTitle">Personal Life</h1>
-    <p id="siteSubtitle">A candid look at Tomi's everyday rhythm, values, and relationship status.</p>
+    <main>
+      <section class="card personal-life-hero" aria-labelledby="personal-life-title">
+        <h1 id="personal-life-title">Personal Life</h1>
+        <p>Outside of engineering, I like cooking, taking long walks, playing badminton, and reading. If you’re curious about how I think and what matters to me, start with my Core Values page.</p>
+        <a class="btn primary" href="/private/core-values/">Read my Core Values</a>
+      </section>
+
+      <div class="personal-life-paths">
+        <section class="personal-life-path" aria-labelledby="match-heading">
+          <h2 id="match-heading">Curious about compatibility?</h2>
+          <p>An in-depth questionnaire for potential partners, covering values, everyday habits, and communication.</p>
+          <a class="btn secondary-outline" href="match.html">Explore the compatibility test</a>
+        </section>
+
+        <section class="personal-life-path" aria-labelledby="friend-heading">
+          <h2 id="friend-heading">Friends and collaborators</h2>
+          <p>Say hello if you’d like to study together, play badminton, or talk about what you’re building.</p>
+          <a class="btn secondary-outline" href="friend.html">Say hello as friends</a>
+        </section>
+      </div>
+    </main>
   </div>
-
-  <main>
-    <div class="card" id="card">
-      <p style="text-align:center; color:var(--ink-muted);">Loading personal life snapshot… 💛</p>
-    </div>
-  </main>
-
-  <div id="progress" title="Completion Progress" style="display: none;">
-    <div id="progressBar">
-      <div id="progressFill"></div>
-    </div>
-    <span id="progressText">0% completed</span>
-  </div>
-
-  <div id="modal"></div>
-
-  <footer>
-    <p>Personal life dossier by <a href="/">Tomi Yang (TomiWebPro)</a> • <a href="/private/contact/">Contact &amp; Say Hi</a></p>
-  </footer>
-</div>
-
-<script src="js/i18n.js"></script>
-<script src="js/questions.js"></script>
-<script src="js/scoring.js"></script>
-<script src="js/pdf.js"></script>
-<script src="js/app.js"></script>
 </body>
 </html>

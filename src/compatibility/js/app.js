@@ -2,7 +2,6 @@
 let answers = {}; window.__answers = answers;
 let flat = [];
 let idx = 0;
-let started = false;
 
 const SVGS = {
   hearts: `<svg viewBox="0 0 100 60" class="deco"><text x="10" y="40" font-size="36">💕</text><circle cx="80" cy="15" r="6" fill="#ffd6e8"><animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/></circle></svg>`,
@@ -45,96 +44,27 @@ function el(html) { const d = document.createElement('div'); d.innerHTML = html.
 async function init() {
   await I18N.load();
   buildFlat();
-  applyStaticText();
-  showIntro();
   updateProgress();
-}
 
-function applyStaticText() {
-  document.getElementById('siteTitle').textContent = I18N.t('ui.siteTitle');
-  document.getElementById('siteSubtitle').textContent = I18N.t('ui.siteSubtitle');
-}
-
-function showIntro() {
-  const box = document.getElementById('card');
-  const heroDossier = document.getElementById('heroDossier');
-  const prog = document.getElementById('progress');
-  if (heroDossier) heroDossier.style.display = 'block';
-  if (prog) prog.style.display = 'none';
-
-  box.innerHTML = '';
-  box.appendChild(el(`<div class="anim">
-    <div class="dossier-pill-header">
-      <span class="dossier-badge-pill">Personal Snapshot</span>
-      <span class="dossier-verified-tag">✓ Authentic &amp; Grounded</span>
-    </div>
-
-    <h2 class="dossier-main-title">Personal Life &amp; Everyday Rhythms</h2>
-
-    <div class="intro-profile-card">
-      <div class="dossier-stats-grid">
-        <div class="dossier-stat-box">
-          <div class="stat-big-val">Untaken</div>
-          <div class="stat-small-label">Relationship Status</div>
-        </div>
-        <div class="dossier-stat-box highlight">
-          <div class="stat-big-val">0</div>
-          <div class="stat-small-label">Past Relationships</div>
-        </div>
-        <div class="dossier-stat-box">
-          <div class="stat-big-val">Calm</div>
-          <div class="stat-small-label">Daily Rhythm</div>
-        </div>
-      </div>
-
-      <div class="intro-profile-grid">
-        <div><strong>Status:</strong> Single (0 Past Relationships)</div>
-        <div><strong>Time Split:</strong> Heilbronn &amp; Budapest</div>
-        <div><strong>Outside Code:</strong> Cooking, long walks, badminton, reading</div>
-        <div><strong>Communication:</strong> Honest, affectionate, low-drama, direct</div>
-      </div>
-    </div>
-
-    <div class="personal-bio-prose">
-      <p style="margin: 0 0 12px; font-size: 0.94rem; line-height: 1.6; color: var(--ink-secondary);">
-        When away from terminal screens and server racks, Tomi values a quiet, grounded daily rhythm: home-cooked meals, long walks to decompress and think, consistent routines, and calm, honest conversations over social media noise.
-      </p>
-      <p style="margin: 0 0 16px; font-size: 0.94rem; line-height: 1.6; color: var(--ink-secondary);">
-        Whether you arrived here out of curiosity, shared interests, or to see if daily rhythms align, there are two simple, unpresumptuous paths:
-      </p>
-    </div>
-
-    <div class="personal-paths-grid" style="display: grid; gap: 12px; margin-bottom: 8px;">
-      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;">
-        <div style="font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 4px;">Curious About Chemistry &amp; Lifestyle Fit?</div>
-        <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 10px; line-height: 1.5;">
-          A transparent questionnaire exploring values, everyday habits, and communication styles — without taking anyone's interest for granted.
-        </p>
-        <button class="btn primary" id="startBtn" style="width: 100%; text-align: center;">Explore Compatibility Match →</button>
-      </div>
-
-      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;">
-        <div style="font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 4px;">Connect as Friends or Collaborators 🤝</div>
-        <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 10px; line-height: 1.5;">
-          Interested in study partnerships, badminton, or discussing distributed systems and homelab hardware?
-        </p>
-        <a class="btn secondary-outline" href="friend.html" style="width: 100%; display: block; text-align: center; text-decoration: none;">Say Hello as Friends 🤝</a>
-      </div>
-    </div>
-  </div>`));
-
-  document.getElementById('startBtn').onclick = () => {
-    started = true;
+  const startButton = document.getElementById('startBtn');
+  startButton.addEventListener('click', () => {
     idx = 0;
     renderQ();
-  };
+  });
+  startButton.disabled = false;
+}
+
+function showMatchIntro() {
+  document.getElementById('card').hidden = true;
+  document.getElementById('progress').hidden = true;
+  document.getElementById('matchIntro').hidden = false;
+  document.getElementById('startBtn').focus();
 }
 
 function renderQ() {
-  const heroDossier = document.getElementById('heroDossier');
-  const prog = document.getElementById('progress');
-  if (heroDossier) heroDossier.style.display = 'none';
-  if (prog) prog.style.display = 'flex';
+  document.getElementById('matchIntro').hidden = true;
+  document.getElementById('card').hidden = false;
+  document.getElementById('progress').hidden = false;
 
   const { sec, q } = flat[idx];
   const box = document.getElementById('card');
@@ -144,7 +74,7 @@ function renderQ() {
     <div class="q-header-row">
       <div class="secLabel">${secLabel}</div>
     </div>
-    <h2 class="q-title">${q.emoji} ${q.title}</h2>
+    <h2 class="q-title" tabindex="-1">${q.emoji} ${q.title}</h2>
     <p class="desc">${q.desc}</p>
     <div class="inputs" id="inputs"></div>
     <div class="nav">
@@ -155,7 +85,14 @@ function renderQ() {
   </div>`);
   box.appendChild(wrap);
   renderInputs(document.getElementById('inputs'), q);
-  document.getElementById('backBtn').onclick = () => { if (idx > 0) { idx--; renderQ(); } else showIntro(); updateProgress(); };
+  document.getElementById('backBtn').onclick = () => {
+    if (idx === 0) {
+      showMatchIntro();
+      return;
+    }
+    idx--;
+    renderQ();
+  };
   document.getElementById('skipBtn').onclick = () => { answers[q.id] = { __skipped: true }; afterAnswer(); };
   document.getElementById('nextBtn').onclick = () => {
     const v = collectInputs(q);
@@ -164,6 +101,7 @@ function renderQ() {
     afterAnswer();
   };
   updateProgress();
+  wrap.querySelector('.q-title').focus();
 }
 
 function afterAnswer() {

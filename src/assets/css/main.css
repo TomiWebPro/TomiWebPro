@@ -551,6 +551,141 @@ p {
   line-height: 1.72;
 }
 
+/* Illustrated guides and related links on the biography */
+.wiki-guide {
+  --guide-ink: #315a46;
+  --guide-bg: #e5eee1;
+  margin: 1.35rem 0 1.5rem;
+  padding: clamp(1rem, 3vw, 1.45rem);
+  border: 1px solid color-mix(in srgb, var(--guide-ink) 20%, var(--guide-bg));
+  border-radius: var(--radius);
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  break-inside: avoid;
+}
+
+.wiki-guide--blue { --guide-ink: #2e5672; --guide-bg: #e4eef4; }
+.wiki-guide--amber { --guide-ink: #744721; --guide-bg: #f5e8d5; }
+.wiki-guide--plum { --guide-ink: #5d456a; --guide-bg: #eee5ef; }
+
+.wiki-guide figcaption {
+  margin-bottom: .85rem;
+  font: 700 1.12rem/1.3 var(--font-serif);
+}
+
+.wiki-guide svg {
+  display: block;
+  width: 3.25rem;
+  margin-inline: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wiki-guide svg circle { fill: var(--guide-bg); }
+
+.wiki-guide-topics,
+.wiki-guide-places {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.wiki-guide-topics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: .75rem;
+}
+
+.wiki-article .wiki-guide li,
+.wiki-guide-flow,
+.wiki-guide-infra {
+  font-size: .9rem;
+  line-height: 1.35;
+}
+
+.wiki-guide-topics span,
+.wiki-guide-flow span,
+.wiki-guide-infra strong,
+.wiki-guide-infra span {
+  display: block;
+  margin-top: .35rem;
+}
+
+.wiki-guide-flow,
+.wiki-guide-infra {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.wiki-guide-flow { grid-template-columns: 1fr auto 1fr; gap: .65rem; }
+.wiki-guide .wiki-guide-connector { width: 2rem; }
+.wiki-guide-infra { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wiki-guide-infra-host,
+.wiki-guide .wiki-guide-branch { grid-column: 1 / -1; }
+.wiki-guide .wiki-guide-branch { width: 100%; height: 1.45rem; margin-block: .35rem; }
+.wiki-guide-branch path { vector-effect: non-scaling-stroke; }
+
+.wiki-guide .wiki-guide-route { width: 100%; height: 2rem; }
+.wiki-guide-places { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.wiki-guide-places li { padding-inline: .2rem; }
+.wiki-guide-places span { display: block; opacity: .9; font-size: .8rem; }
+.wiki-guide-places strong { display: block; margin-top: .25rem; }
+
+.wiki-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .75rem 0 1.1rem;
+}
+
+.wiki-related--intro { margin-bottom: 1.5rem; }
+
+.wiki-related a {
+  padding: .35rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: .9rem;
+  text-decoration-color: var(--gold-hover);
+}
+
+.wiki-related a:hover,
+.wiki-related a:focus-visible { background: var(--surface-raised); }
+
+.wiki-profile .wiki-references a {
+  color: inherit;
+  text-decoration-color: var(--gold-hover);
+}
+
+.wiki-profile .wiki-article [id] { scroll-margin-block-start: 4.5rem; }
+.wiki-profile .references-list li:target { background: var(--gold-surface); }
+
+@media (max-width: 600px) {
+  .wiki-profile .wiki-article [id] { scroll-margin-block-start: 8rem; }
+  .wiki-guide .wiki-guide-route { display: none; }
+  .wiki-guide-places {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+    margin-inline-start: .2rem;
+    padding-inline-start: .8rem;
+    border-inline-start: 1px solid currentColor;
+    text-align: start;
+  }
+  .wiki-guide-places li {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 30%) 1fr;
+    align-items: baseline;
+    gap: .5rem;
+  }
+  .wiki-guide-places strong { margin: 0; }
+}
+
 /* Mini Table of Contents (TOC) */
 .wiki-toc {
   background: var(--surface);
@@ -659,21 +794,21 @@ p {
   gap: 0.65rem;
 }
 
-/* Inline Citations & Popovers */
-sup.wiki-cite {
+/* Inline citations */
+.wiki-cite {
+  margin-inline-start: .12em;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--gold-hover);
-  cursor: pointer;
-  padding: 0 0.15rem;
-  font-weight: 700;
-  user-select: none;
+  font-size: .72em;
+  line-height: 0;
 }
 
-sup.wiki-cite:hover {
-  text-decoration: underline;
-  color: var(--ink);
+.wiki-cite a {
+  color: var(--ink-secondary);
+  text-decoration-color: var(--border-accent);
 }
+
+.wiki-cite a:hover,
+.wiki-cite a:focus-visible { color: var(--ink); }
 
 .wiki-references {
   margin-top: 3.5rem;
@@ -740,46 +875,113 @@ sup.wiki-cite:hover {
   cursor: pointer;
 }
 
-.cv-module-info strong {
-  display: block;
-  color: var(--ink);
-  font-size: 0.9rem;
-  margin-bottom: 0.15rem;
-}
+.cv-builder-header p { margin-bottom: 0; }
 
-.cv-module-info span {
-  font-size: 0.78rem;
-  color: var(--ink-secondary);
-  line-height: 1.35;
-  display: block;
-}
-
-.cv-preview-paper {
-  background: #FFFFFF;
+.cv-project-picker {
+  margin-bottom: 1.25rem;
+  padding: .6rem .8rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 2rem;
-  box-shadow: inset 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.cv-project-picker summary { cursor: pointer; font-weight: 650; }
+
+.cv-project-picker fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .35rem .85rem;
+  margin: .65rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.cv-project-picker label {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  font-size: .9rem;
+}
+
+.cv-project-picker input { accent-color: var(--gold-hover); }
+
+.cv-preview-paper {
+  --cv-accent: #644a29;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3vw, 2rem);
   font-family: var(--font-sans);
-  color: #111111;
+  color: #24211d;
   margin-bottom: 1.5rem;
-  max-height: 500px;
+  max-height: 34rem;
   overflow-y: auto;
 }
 
-.cv-preview-paper h2 {
-  font-size: 1.35rem;
-  border-bottom: 1px solid #CCCCCC;
-  padding-bottom: 0.25rem;
-  margin-top: 1.25rem;
-  margin-bottom: 0.5rem;
+.cv-resume-header {
+  padding-bottom: .85rem;
+  border-bottom: 2px solid var(--cv-accent);
 }
 
-.cv-preview-paper h3 {
-  font-size: 1.05rem;
-  margin-top: 0.85rem;
-  margin-bottom: 0.2rem;
+.cv-resume-header h1 {
+  margin: 0;
+  font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.12 var(--font-serif);
+  letter-spacing: -.025em;
 }
+
+.cv-resume-role {
+  margin: .22rem 0 .45rem;
+  color: var(--cv-accent);
+  font-size: .95rem;
+  font-weight: 650;
+}
+
+.cv-resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .9rem;
+  row-gap: .1rem;
+  color: #49443d;
+  font-size: .85rem;
+}
+
+.cv-preview-paper a {
+  color: inherit;
+  text-decoration-color: #b7a283;
+  overflow-wrap: anywhere;
+}
+
+.cv-preview-paper h2 {
+  margin: .95rem 0 .5rem;
+  padding: 0 0 .18rem;
+  border-bottom: 1px solid #d8d0c4;
+  color: var(--cv-accent);
+  font: 750 .95rem/1.3 var(--font-sans);
+  letter-spacing: .035em;
+}
+
+.cv-entry { margin-bottom: .47rem; }
+
+.cv-entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: .65rem;
+  font-size: .94rem;
+  line-height: 1.35;
+}
+
+.cv-entry-heading span { color: #575149; font-size: .84em; white-space: nowrap; }
+
+.wiki-article .cv-entry p,
+.wiki-article .cv-credentials {
+  margin: .12rem 0 0;
+  color: #414039;
+  font-size: .9rem;
+  line-height: 1.38;
+}
+
+.wiki-article .cv-credentials { margin-top: .42rem; }
 
 /* Project Head Page Layout */
 .project-head-hero {
@@ -1009,6 +1211,40 @@ footer {
     max-height: none !important;
     overflow: visible !important;
   }
+
+  html:has(body.cv-export) { background: #fff; }
+  body.cv-export { display: block; min-height: 0; }
+
+  body.cv-export .wiki-profile > :not(.wiki-layout),
+  body.cv-export .wiki-layout > :not(.wiki-article),
+  body.cv-export .wiki-article > :not(#cv-builder),
+  body.cv-export #cv-builder > :not(.cv-preview-paper) {
+    display: none !important;
+  }
+
+  body.cv-export .wiki-layout,
+  body.cv-export .cv-preview-paper { margin: 0; }
+
+  body.cv-export .wiki-article,
+  body.cv-export #cv-builder,
+  body.cv-export .cv-section-block { break-inside: auto; }
+
+  body.cv-export .cv-resume-header,
+  body.cv-export .cv-entry { break-inside: avoid; }
+
+  body.cv-export .cv-resume-header h1 { font-size: 30pt; }
+  body.cv-export .cv-resume-role { font-size: 12pt; }
+  body.cv-export .cv-resume-contact { font-size: 9.5pt; }
+
+  body.cv-export .cv-preview-paper h2 {
+    margin-top: 10pt;
+    font-size: 11pt;
+    color: var(--cv-accent) !important;
+  }
+
+  body.cv-export .cv-entry-heading { font-size: 10.5pt; }
+  body.cv-export .cv-entry p,
+  body.cv-export .cv-credentials { font-size: 10pt; }
 
   h1, h2, h3 {
     color: #000000 !important;
@@ -1575,7 +1811,7 @@ footer {
 @keyframes values-collab-join { from { transform: translateX(0); } }
 
 .values-scene.is-visible .values-scene-view:not([hidden]) .values-inspect-lens { animation: values-inspect-joint 1.15s ease-out both; }
-@keyframes values-inspect-joint { from { transform: translate(-123px, -68px); opacity: .4; } }
+@keyframes values-inspect-joint { from { transform: translate(108px, -68px); opacity: .4; } }
 
 .values-art-fraction { width: min(80%, 33rem); }
 .values-scene--tutor .values-art-fraction .art-outline { fill: var(--value-bg); stroke-dasharray: none; }

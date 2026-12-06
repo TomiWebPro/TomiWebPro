@@ -7,6 +7,8 @@
       A comprehensive index of open-source software, agent frameworks, networking protocols, and developer utilities. Each project functions as a standalone head repository.
     </p>
 
+    <p><a href="#timeline">Jump to timeline</a></p>
+
     <!-- Filter Buttons -->
     <div class="filter-bar">
       <button class="filter-btn active" data-filter="all">All (%%N%%)</button>
@@ -15,14 +17,24 @@
       <button class="filter-btn" data-filter="tools">Applied Software &amp; Tools (%%N_TOOLS%%)</button>
     </div>
 
-    <!-- 15 Projects Grid (newest first) -->
+    <!-- Project registry (newest first) -->
     <div class="cards-grid">
       <!-- %%PROJECT_CARDS%% -->
     </div>
+    <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-header">
+        <h2 id="timeline-title">Chronological Systems &amp; Research Timeline</h2>
+      </div>
+      <p class="muted">Project releases, research, and milestones that shaped the work.</p>
+      <div id="interactive-timeline"></div>
+    </section>
   </main>
 <!-- page-tail -->
 
+  <script src="/assets/js/timeline.js"></script>
   <script>
+    new TimelineComponent('interactive-timeline');
+
     // Client-side filtering
     const filterBtns = document.querySelectorAll('.filter-btn');
     const items = document.querySelectorAll('.project-item');
