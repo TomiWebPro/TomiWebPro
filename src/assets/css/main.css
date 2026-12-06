@@ -1545,8 +1545,15 @@ footer {
 @keyframes values-editor-light { from { opacity: .18; } }
 @keyframes values-editor-blink { 50% { opacity: 0; } }
 
+.values-scene.is-visible .values-scene-view:not([hidden]) .values-chess-knight { animation: values-chess-move .85s ease-in-out both; }
+@keyframes values-chess-move {
+  0%, 20% { transform: translate(-22px, 44px); }
+  65% { transform: translate(-10px, -5px); }
+  100% { transform: translate(0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .values-scene.is-visible .values-scene-view:not([hidden]) :is(.values-collab-part, .values-inspect-lens, .values-park-person, .values-editor-lines, .values-editor-caret) { animation: none; }
+  .values-scene.is-visible .values-scene-view:not([hidden]) :is(.values-collab-part, .values-inspect-lens, .values-chess-knight, .values-park-person, .values-editor-lines, .values-editor-caret) { animation: none; }
 }
 
 .values-scene--identity [data-identity-role] { cursor: pointer; }
