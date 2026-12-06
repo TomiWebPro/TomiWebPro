@@ -921,6 +921,7 @@ footer {
 }
 
 @media (max-width: 600px) {
+  .values-page { --values-nav-height: 8rem; }
   .nav-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -1081,7 +1082,7 @@ footer {
 .values-chapter {
   isolation: isolate;
   width: 100%;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: var(--values-nav-height, 4rem);
   background: var(--value-bg);
   color: var(--value-ink, #221f1a);
 }
@@ -1410,7 +1411,6 @@ footer {
 
 @media (max-width: 899px) {
   .values-hero { grid-template-columns: minmax(0, 1fr) minmax(3.2rem, .35fr); gap: .85rem; }
-  .values-chapter { scroll-margin-top: 8rem; }
   .values-section-header h2 { font-size: clamp(2rem, 8vw, 4.3rem); }
   .values-chapter--work-entrepreneurship .values-section-header h2 { font-size: clamp(1.8rem, 7.7vw, 4.3rem); }
   .values-chapter--education .values-section-header, .values-chapter--relationships .values-section-header { text-align: center; }

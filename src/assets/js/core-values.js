@@ -68,4 +68,19 @@
     }
     observer.observe(scene);
   }
+
+  const page = document.querySelector('.values-page');
+  const nav = document.querySelector('.site-nav');
+  if (page && nav) {
+    const syncNavHeight = () => {
+      page.style.setProperty('--values-nav-height', nav.getBoundingClientRect().height + 'px');
+    };
+    syncNavHeight();
+    new ResizeObserver(syncNavHeight).observe(nav, { box: 'border-box' });
+
+    const chapter = document.getElementById(location.hash.slice(1));
+    if (chapter?.classList.contains('values-chapter')) {
+      chapter.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
 })();
