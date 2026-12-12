@@ -1,13 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base title={"Projects — Tomi Yang (TomiWebPro)"} description={"All open-source projects, system architectures, and tools built by Tomi Yang (TomiWebPro)."} nav={"projects"} headerContainer={"container-wide"} footerContainer={"container-wide"} footerExtra={""}>
+<Base title={"Projects — Tomi Yang (TomiWebPro)"} description={"All open-source projects, system architectures, and tools built by Tomi Yang (TomiWebPro)."} nav={"projects"} headerContainer={"container-wide"} footerContainer={"container-wide"} footerExtra={""} timeline={true}>
 <main x-data="projectFilters" class="container-wide" style="padding-top: 3.5rem; padding-bottom: 5rem;">
     <div class="editorial-eyebrow">Open-Source Registry • 15 Projects</div>
     <h1 style="margin-bottom: 0.5rem;">Projects &amp; Architectures</h1>
     <p class="lead" style="max-width: 44rem;">
       A comprehensive index of open-source software, agent frameworks, networking protocols, and developer utilities. Each project functions as a standalone head repository.
     </p>
+
+    <p><a href="#timeline">Jump to timeline</a></p>
 
     <!-- Filter Buttons -->
     <div class="filter-bar">
@@ -17,10 +19,10 @@ import Base from "../../layouts/Base.astro";
       <button class="filter-btn" data-filter="tools">Applied Software &amp; Tools (8)</button>
     </div>
 
-    <!-- 15 Projects Grid (newest first) -->
+    <!-- Project registry (newest first) -->
     <div class="cards-grid">
             <!-- 1. LMChess -->
-      <a class="card project-item" data-category="ai" href="/public/lmchess/">
+      <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/lmchess/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Chess &amp; AI</span>
@@ -41,7 +43,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 2. PixelQuest -->
-      <a class="card project-item" data-category="tools" href="/public/pixelquest/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/pixelquest/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Indie Game</span>
@@ -62,7 +64,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 3. ECTS Tracker -->
-      <a class="card project-item" data-category="tools" href="/public/ects-tracker/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/ects-tracker/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Productivity &amp; Flutter</span>
@@ -84,7 +86,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 4. Stealthscale -->
-      <a class="card project-item" data-category="systems" href="/public/stealthscale/">
+      <a x-data="cardTilt" class="card project-item" data-category="systems" href="/public/stealthscale/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Mesh Networking</span>
@@ -106,7 +108,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 5. opencode-scheduler -->
-      <a class="card project-item" data-category="ai" href="/public/opencode-scheduler/">
+      <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/opencode-scheduler/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Agent Ops</span>
@@ -127,7 +129,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 6. OpenBMCUI -->
-      <a class="card project-item" data-category="systems" href="/public/openbmcui/">
+      <a x-data="cardTilt" class="card project-item" data-category="systems" href="/public/openbmcui/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Datacenter &amp; BMC</span>
@@ -149,7 +151,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 7. Duckling Browser -->
-      <a class="card project-item" data-category="tools" href="/public/ducklingbrowser/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/ducklingbrowser/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Privacy Browser</span>
@@ -170,7 +172,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 8. StudyKing -->
-      <a class="card project-item" data-category="ai" href="/public/studyking/">
+      <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/studyking/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Adaptive Learning</span>
@@ -192,7 +194,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 9. Cognithor -->
-      <a class="card project-item" data-category="ai" href="/public/cognithor/">
+      <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/cognithor/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Autonomous Agents</span>
@@ -214,7 +216,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 10. PChess -->
-      <a class="card project-item" data-category="ai" href="/public/pchess/">
+      <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/pchess/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Chess &amp; AI</span>
@@ -236,7 +238,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 11. NIQE Fork -->
-      <a class="card project-item" data-category="tools" href="/public/niqe/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/niqe/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Computer Vision</span>
@@ -258,7 +260,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 12. ActiveLearnBypass -->
-      <a class="card project-item" data-category="tools" href="/public/activelearn-bypass/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/activelearn-bypass/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Scraping &amp; Tooling</span>
@@ -280,7 +282,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 13. TaskManager Image -->
-      <a class="card project-item" data-category="tools" href="/public/taskmanager-image/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/taskmanager-image/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Just for Fun</span>
@@ -301,7 +303,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 14. German Noun Chooser -->
-      <a class="card project-item" data-category="tools" href="/public/german-noun-chooser/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/german-noun-chooser/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Language Tool</span>
@@ -322,7 +324,7 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
       <!-- 15. AudioEq -->
-      <a class="card project-item" data-category="tools" href="/public/audioeq/">
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/audioeq/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Audio Fix</span>
@@ -343,5 +345,12 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
     </div>
+    <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-header">
+        <h2 id="timeline-title">Chronological Systems &amp; Research Timeline</h2>
+      </div>
+      <p class="muted">Project releases, research, and milestones that shaped the work.</p>
+      <div id="interactive-timeline"></div>
+    </section>
   </main>
 </Base>

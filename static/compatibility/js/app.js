@@ -2,7 +2,6 @@
 let answers = {}; window.__answers = answers;
 let flat = [];
 let idx = 0;
-let started = false;
 
 const SVGS = {
   hearts: `<svg viewBox="0 0 100 60" class="deco"><text x="10" y="40" font-size="36">💕</text><circle cx="80" cy="15" r="6" fill="#ffd6e8"><animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/></circle></svg>`,
@@ -45,78 +44,27 @@ function el(html) { const d = document.createElement('div'); d.innerHTML = html.
 async function init() {
   await I18N.load();
   buildFlat();
-  applyStaticText();
-  showIntro();
   updateProgress();
-}
 
-function applyStaticText() {
-  document.getElementById('siteTitle').textContent = I18N.t('ui.siteTitle');
-  document.getElementById('siteSubtitle').textContent = I18N.t('ui.siteSubtitle');
-}
-
-function showIntro() {
-  const box = document.getElementById('card');
-  const heroDossier = document.getElementById('heroDossier');
-  const prog = document.getElementById('progress');
-  if (heroDossier) heroDossier.style.display = 'block';
-  if (prog) prog.style.display = 'none';
-
-  box.innerHTML = '';
-  box.appendChild(el(`<div class="anim">
-    <div class="dossier-pill-header">
-      <span class="dossier-badge-pill">Marital Status Fact Sheet</span>
-      <span class="dossier-verified-tag">✓ Verified Record</span>
-    </div>
-
-    <h2 class="dossier-main-title">Tomi is Untaken — Are You the Love of His Life? 💛</h2>
-
-    <div class="intro-profile-card">
-      <div class="dossier-stats-grid">
-        <div class="dossier-stat-box">
-          <div class="stat-big-val">Untaken</div>
-          <div class="stat-small-label">Marital Status (Single)</div>
-        </div>
-        <div class="dossier-stat-box highlight">
-          <div class="stat-big-val">0</div>
-          <div class="stat-small-label">Past Relationships (Clean Slate)</div>
-        </div>
-        <div class="dossier-stat-box">
-          <div class="stat-big-val">100%</div>
-          <div class="stat-small-label">Genuine Intent</div>
-        </div>
-      </div>
-
-      <div class="intro-profile-grid">
-        <div><strong>Current Status:</strong> Single &amp; Untaken</div>
-        <div><strong>Romantic History:</strong> No past relationships (0)</div>
-        <div><strong>Looking For:</strong> Long-term partner, deep mutual spark &amp; trust</div>
-        <div><strong>Communication:</strong> Direct, low-drama, affectionate, honest</div>
-      </div>
-    </div>
-
-    <p class="intro-note">
-      Tomi is currently untaken and curious whether genuine chemistry exists. This questionnaire evaluates day-to-day rhythms, lifestyle expectations, communication styles, and shared values. Answer honestly — no trick questions!
-    </p>
-
-    <div class="dossier-actions-row">
-      <button class="btn primary" id="startBtn">See How Compatible You Are With Tomi →</button>
-      <a class="btn secondary-outline" href="friend.html">Connect as Friends Instead 🤝</a>
-    </div>
-  </div>`));
-
-  document.getElementById('startBtn').onclick = () => {
-    started = true;
+  const startButton = document.getElementById('startBtn');
+  startButton.addEventListener('click', () => {
     idx = 0;
     renderQ();
-  };
+  });
+  startButton.disabled = false;
+}
+
+function showMatchIntro() {
+  document.getElementById('card').hidden = true;
+  document.getElementById('progress').hidden = true;
+  document.getElementById('matchIntro').hidden = false;
+  document.getElementById('startBtn').focus();
 }
 
 function renderQ() {
-  const heroDossier = document.getElementById('heroDossier');
-  const prog = document.getElementById('progress');
-  if (heroDossier) heroDossier.style.display = 'none';
-  if (prog) prog.style.display = 'flex';
+  document.getElementById('matchIntro').hidden = true;
+  document.getElementById('card').hidden = false;
+  document.getElementById('progress').hidden = false;
 
   const { sec, q } = flat[idx];
   const box = document.getElementById('card');
@@ -126,7 +74,7 @@ function renderQ() {
     <div class="q-header-row">
       <div class="secLabel">${secLabel}</div>
     </div>
-    <h2 class="q-title">${q.emoji} ${q.title}</h2>
+    <h2 class="q-title" tabindex="-1">${q.emoji} ${q.title}</h2>
     <p class="desc">${q.desc}</p>
     <div class="inputs" id="inputs"></div>
     <div class="nav">
@@ -137,7 +85,14 @@ function renderQ() {
   </div>`);
   box.appendChild(wrap);
   renderInputs(document.getElementById('inputs'), q);
-  document.getElementById('backBtn').onclick = () => { if (idx > 0) { idx--; renderQ(); } else showIntro(); updateProgress(); };
+  document.getElementById('backBtn').onclick = () => {
+    if (idx === 0) {
+      showMatchIntro();
+      return;
+    }
+    idx--;
+    renderQ();
+  };
   document.getElementById('skipBtn').onclick = () => { answers[q.id] = { __skipped: true }; afterAnswer(); };
   document.getElementById('nextBtn').onclick = () => {
     const v = collectInputs(q);
@@ -146,6 +101,7 @@ function renderQ() {
     afterAnswer();
   };
   updateProgress();
+  wrap.querySelector('.q-title').focus();
 }
 
 function afterAnswer() {

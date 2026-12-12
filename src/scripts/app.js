@@ -15,7 +15,7 @@ Alpine.data('toc', toc);
 window.Alpine = Alpine;
 Alpine.start();
 
-// The original home-page timeline starts after the document is parsed.
-if (document.querySelector('.hero-stage') && document.getElementById('interactive-timeline')) {
+// The timeline starts after the document is parsed, on any page that renders it.
+if (document.getElementById('interactive-timeline') && window.TimelineComponent) {
   window.timelineInstance = new window.TimelineComponent('interactive-timeline');
 }

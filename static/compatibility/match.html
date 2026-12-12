@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compatibility Test — Tomi Yang</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="compat-top-nav">
+      <a class="compat-back" href="index.html">← Personal Life</a>
+    </header>
+
+    <main>
+      <section class="card match-intro" id="matchIntro" aria-labelledby="matchTitle">
+        <h1 id="matchTitle" tabindex="-1">Compatibility test</h1>
+        <p>Tomi made this in-depth compatibility test for people who are open to getting to know him as a potential partner. It covers values, everyday habits, and communication styles.</p>
+        <p>The full test takes about <strong>15–30 minutes</strong>. Curious how compatible you might be with Tomi?</p>
+        <button class="btn primary" id="startBtn" type="button" disabled>Start the test</button>
+        <noscript><p>Enable JavaScript to start the test.</p></noscript>
+      </section>
+      <div class="card" id="card" hidden></div>
+    </main>
+
+    <div id="progress" title="Completion progress" hidden>
+      <div id="progressBar">
+        <div id="progressFill"></div>
+      </div>
+      <span id="progressText">0% completed</span>
+    </div>
+
+    <div id="modal"></div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

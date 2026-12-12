@@ -22,6 +22,8 @@ const pages = [
   { name: 'project', path: '/public/cognithor/' },
   { name: 'about', path: '/private/about/' },
   { name: 'blog', path: '/private/blog/' },
+  { name: 'values', path: '/private/core-values/' },
+  { name: 'takedown', path: '/private/takedown/' },
   { name: 'contact', path: '/private/contact/' },
   { name: 'menu', path: '/', mobileOnly: true },
 ];

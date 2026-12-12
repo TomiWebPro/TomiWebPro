@@ -87,13 +87,13 @@ try {
         check(stable(initial, await snapshot(page)), `${width} project filter restores layout`);
       }
       if (path === '/private/about/') {
-        await page.locator('#mod-edu').uncheck();
+        await page.locator('input[data-cv-target="block-edu"]').uncheck();
         check(await page.locator('#block-edu').isHidden(), `${width} CV module hides`);
         await page.locator('#btn-select-all').click();
         check(await page.locator('#block-edu').isVisible(), `${width} select all restores CV`);
         check(stable(initial, await snapshot(page)), `${width} CV selection restores layout`);
         await page.emulateMedia({ media: 'print' });
-        check(await page.locator('header').isHidden() && await page.locator('footer').isHidden(), `${width} print hides chrome`);
+        check(await page.locator('header.site-nav').isHidden() && await page.locator('footer').isHidden(), `${width} print hides chrome`);
         await page.emulateMedia({ media: 'screen' });
       }
       if (path === '/') {

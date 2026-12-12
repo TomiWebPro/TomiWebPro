@@ -15,7 +15,7 @@ import Base from "../layouts/Base.astro";
           <span>•</span>
           <span>B.Sc. Information Engineering</span>
           <span>•</span>
-          <span>Heilbronn, Germany</span>
+          <span>Heilbronn &amp; Budapest</span>
         </div>
 
         <h1 class="hero-title">
@@ -33,7 +33,7 @@ import Base from "../layouts/Base.astro";
           <a class="domain-pill" href="/public/cognithor/" data-target="ai">Agentic AI</a>
           <a class="domain-pill" href="/public/stealthscale/" data-target="networking">Mesh Networking</a>
           <a class="domain-pill" href="/private/about/#homelab" data-target="infra">Hardware &amp; Homelab</a>
-          <a class="domain-pill" href="/compatibility/" title="Status: Untaken • Marital Status Dossier">Untaken • Love of his life? 💛</a>
+          <a class="domain-pill" href="/compatibility/" title="Personal Life: Untaken • 0 Past Relationships">Personal Life 💛</a>
         </div>
 
         <div class="action-row">
@@ -53,9 +53,6 @@ import Base from "../layouts/Base.astro";
           <p class="lead" style="margin-top: 1rem;">
             Tomi is an 18-year-old software engineer and systems tinkerer. Before joining TUM for Information Engineering, he completed his International Baccalaureate at BISB (37/45) and Malvern College Chengdu with top marks in physics, mathematics, and computing.
           </p>
-          <p>
-            His work spans autonomous LLM orchestrators that solve benchmark reasoning tasks (Cognithor), stealth mesh overlays that blend into standard web traffic (Stealthscale), and out-of-band server hardware management (OpenBMCUI).
-          </p>
           <p style="margin-top: 1.5rem;">
             <a class="btn btn-secondary" href="/private/about/">Read Full Biography &amp; Living Wiki →</a>
           </p>
@@ -70,8 +67,8 @@ import Base from "../layouts/Base.astro";
           <table class="infobox-table">
             <tbody>
               <tr>
-                <th>Based</th>
-                <td>Heilbronn, Germany</td>
+                <th>Time Split</th>
+                <td>Heilbronn &amp; Budapest</td>
               </tr>
               <tr>
                 <th>University</th>
@@ -83,7 +80,7 @@ import Base from "../layouts/Base.astro";
               </tr>
               <tr>
                 <th>Honors</th>
-                <td>IPhO Bronze, NASA 2nd</td>
+                <td>NASA Space Apps 2nd, Merit Scholar</td>
               </tr>
               <tr>
                 <th>Email</th>
@@ -97,19 +94,19 @@ import Base from "../layouts/Base.astro";
         </div>
       </section>
 
-      <!-- Spotlight: Relationship Status & Compatibility -->
+      <!-- Spotlight: Personal Life -->
       <section x-data="cardTilt" class="card status-spotlight-card" style="margin-bottom: 4.5rem; background: linear-gradient(135deg, #FFFFFF 0%, #FAF7F0 100%); border: 1px solid var(--border-accent); position: relative; overflow: hidden; padding: 2.25rem;">
         <div class="status-spotlight-grid">
           <div>
-            <div class="editorial-eyebrow" style="margin-bottom: 0.65rem; color: var(--gold);">Relationship Status</div>
+            <div class="editorial-eyebrow" style="margin-bottom: 0.65rem; color: var(--gold);">Personal Life</div>
             <h2 style="margin: 0 0 0.5rem; font-size: 1.85rem; font-family: var(--font-serif); line-height: 1.25;">
-              Tomi is untaken. Are you the love of his life?
+              Personal Life, Everyday Rhythms &amp; Status
             </h2>
             <p class="muted" style="margin: 0 0 1.25rem; font-size: 1rem; max-width: 44rem; line-height: 1.6;">
-              Currently single with zero past relationships. If you appreciate direct honesty, intellectual sparks, late-night code sessions, and genuine chemistry, explore his relationship status dossier or see how your wavelengths align.
+              Tomi is untaken with 0 past relationships. Explore a transparent snapshot of his daily life, cooking and walking rhythms outside of engineering, or test mutual lifestyle compatibility.
             </p>
             <div class="action-row" style="margin-top: 0;">
-              <a class="btn btn-primary" href="/compatibility/">View Marital Status &amp; Compatibility →</a>
+              <a class="btn btn-primary" href="/compatibility/">View Personal Life &amp; Status →</a>
               <a class="btn btn-secondary" href="/compatibility/friend.html">Connect as Friends 🤝</a>
             </div>
           </div>
@@ -121,216 +118,26 @@ import Base from "../layouts/Base.astro";
         </div>
       </section>
 
-      <!-- 2. Selected Systems & Builds (All 8 Repositories) -->
-      <section>
+      <section aria-labelledby="selected-builds">
         <div class="section-header">
-          <h2>Selected Systems &amp; Builds</h2>
-          <a class="small" href="/public/">View all 15 projects index →</a>
+          <h2 id="selected-builds">Selected Systems &amp; Builds</h2>
+          <a class="small" href="/public/">View all 15 projects</a>
         </div>
-        <p class="muted">
-          All repositories are standalone open-source projects with dedicated technical architecture documentation.
-        </p>
 
         <div class="cards-grid">
-          <!-- 1. Cognithor -->
-          <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/cognithor/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Autonomous Agents</span>
-                <span class="card-date">2026.01</span>
-              </div>
-              <div class="card-title">
-                <span>Cognithor</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Modular multi-autonomous LLM agent harness (100k+ LoC). Solved ~30% on ARC-AGI-3 with Qwen 30B, surpassing Claude Opus 4.7 baselines. 150★ on GitHub.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Python</span>
-              <span class="tech-chip">Multi-Agent</span>
-              <span class="tech-chip">ARC-AGI-3</span>
-              <span class="tech-chip">Computer-Use</span>
-            </div>
+          <a x-data="cardTilt" class="card project-item" href="/public/cognithor/">
+            <div class="card-title">Cognithor</div>
+            <p class="card-desc">Modular multi-autonomous LLM agent harness (100k+ LoC).</p>
           </a>
-
-          <!-- 2. OpenBMCUI -->
-          <a x-data="cardTilt" class="card project-item" data-category="systems" href="/public/openbmcui/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Datacenter Hardware</span>
-                <span class="card-date">2026.09</span>
-              </div>
-              <div class="card-title">
-                <span>OpenBMCUI</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Next-gen Baseboard Management Controller interface with Redfish APIs and LLM automation. Validated against GPU server racks at Compal hardware testing labs.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Redfish</span>
-              <span class="tech-chip">OpenBMC</span>
-              <span class="tech-chip">InfiniBand</span>
-              <span class="tech-chip">Hardware Automation</span>
-            </div>
+          <a x-data="cardTilt" class="card project-item" href="/public/openbmcui/">
+            <div class="card-title">OpenBMCUI</div>
+            <p class="card-desc">Next-gen Baseboard Management Controller interface with Redfish APIs and LLM automation.</p>
           </a>
-
-          <!-- 3. Stealthscale -->
-          <a x-data="cardTilt" class="card project-item" data-category="networking" href="/public/stealthscale/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Mesh Networking</span>
-                <span class="card-date">2026.10</span>
-              </div>
-              <div class="card-title">
-                <span>Stealthscale</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Undetectable self-hosted mesh networking based on Tailscale and Headscale primitives, disguising encrypted peer-to-peer traffic as standard HTTPS web traffic against DPI.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">WireGuard</span>
-              <span class="tech-chip">Headscale</span>
-              <span class="tech-chip">TLS 1.3</span>
-              <span class="tech-chip">DPI Bypass</span>
-            </div>
-          </a>
-
-          <!-- 4. StudyKing -->
-          <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/studyking/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Adaptive Learning</span>
-                <span class="card-date">2026.06</span>
-              </div>
-              <div class="card-title">
-                <span>StudyKing</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                AI-powered adaptive learning assistant generating customized study plans, structured lessons, and practice problem sets tailored to university coursework.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Python</span>
-              <span class="tech-chip">LLM Tutoring</span>
-              <span class="tech-chip">Adaptive Curriculum</span>
-            </div>
-          </a>
-
-          <!-- 5. ECTS Tracker -->
-          <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/ects-tracker/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Productivity &amp; Flutter</span>
-                <span class="card-date">2026.11</span>
-              </div>
-              <div class="card-title">
-                <span>ECTS Tracker</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Local-first Flutter application (Riverpod + Drift/SQLite) converting university ECTS credits into daily and weekly study-hour pacing targets.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Flutter</span>
-              <span class="tech-chip">Dart</span>
-              <span class="tech-chip">Drift / SQLite</span>
-              <span class="tech-chip">Riverpod</span>
-            </div>
-          </a>
-
-          <!-- 6. PChess -->
-          <a x-data="cardTilt" class="card project-item" data-category="ai" href="/public/pchess/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Chess Engine &amp; AI</span>
-                <span class="card-date">2025.09</span>
-              </div>
-              <div class="card-title">
-                <span>PChess</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Chess training engine using Stockfish to extract tactical puzzles from real game positions, paired with conversational LLM explanations of strategic motifs. (IB CS IA).
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Stockfish</span>
-              <span class="tech-chip">Python</span>
-              <span class="tech-chip">LLM Coach</span>
-              <span class="tech-chip">Grade 7 IA</span>
-            </div>
-          </a>
-
-          <!-- 7. NIQE Fork -->
-          <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/niqe/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Vision Research</span>
-                <span class="card-date">2025.03</span>
-              </div>
-              <div class="card-title">
-                <span>NIQE Fork</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Modernized implementation of the Natural Image Quality Evaluator (NIQE) in Python 3.11+, used in an IB Extended Essay benchmarking NVIDIA DLSS vs AMD FSR upscaling.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Python 3.11</span>
-              <span class="tech-chip">OpenCV</span>
-              <span class="tech-chip">Image Quality (IQA)</span>
-              <span class="tech-chip">DLSS vs FSR</span>
-            </div>
-          </a>
-
-          <!-- 8. ActiveLearnBypass -->
-          <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/activelearn-bypass/">
-            <div class="card-top">
-              <div class="card-meta">
-                <span class="card-tag">Scraping &amp; Tooling</span>
-                <span class="card-date">2024.06</span>
-              </div>
-              <div class="card-title">
-                <span>ActiveLearnBypass</span>
-                <span class="card-arrow">→</span>
-              </div>
-              <p class="card-desc">
-                Parallel Python image-retrieval and PDF-assembly pipeline built for offline access to digital IGCSE textbooks via unauthenticated asset endpoints.
-              </p>
-            </div>
-            <div class="card-bottom">
-              <span class="tech-chip">Python</span>
-              <span class="tech-chip">Concurrent IO</span>
-              <span class="tech-chip">Pillow</span>
-              <span class="tech-chip">PyPDF</span>
-            </div>
+          <a x-data="cardTilt" class="card project-item" href="/public/stealthscale/">
+            <div class="card-title">Stealthscale</div>
+            <p class="card-desc">Undetectable self-hosted mesh networking based on Tailscale and Headscale primitives, disguising encrypted peer-to-peer tunnels as legitimate HTTPS web traffic against DPI.</p>
           </a>
         </div>
-      </section>
-
-      <!-- 3. Chronological Systems & Milestones Timeline -->
-      <section class="timeline-section">
-        <div class="section-header">
-          <div>
-            <div class="editorial-eyebrow" style="margin-bottom: 0.5rem;">Chronology • 2021–2026</div>
-            <h2>Chronological Systems &amp; Research Timeline</h2>
-          </div>
-          <a class="small" href="/private/about/">Full biography &amp; wiki dossier →</a>
-        </div>
-        <p class="muted">
-          Interactive timeline tracing open-source releases, hardware testing milestones, academic benchmarks, and international competitions.
-        </p>
-
-        <div id="interactive-timeline"></div>
       </section>
 
       <!-- 5. Recent Logs & Diary Notes -->

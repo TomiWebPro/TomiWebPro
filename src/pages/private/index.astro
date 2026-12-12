@@ -11,7 +11,7 @@ import Base from "../../layouts/Base.astro";
 
     <div class="cards-grid cards-grid-single" style="margin-top: 2rem;">
       <!-- About / Wikipedia -->
-      <a class="card" href="/private/about/">
+      <a x-data="cardTilt" class="card" href="/private/about/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Living Wikipedia &amp; CV</span>
@@ -26,8 +26,18 @@ import Base from "../../layouts/Base.astro";
         </div>
       </a>
 
+      <a x-data="cardTilt" class="card" href="/private/core-values/">
+        <div class="card-top">
+          <div class="card-title">
+            <span>Tomi's Core Values</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+          <p class="card-desc">Personal reflections on identity, learning, work, fairness, and life.</p>
+        </div>
+      </a>
+
       <!-- Blog -->
-      <a class="card" href="/private/blog/">
+      <a x-data="cardTilt" class="card" href="/private/blog/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Engineering Logs</span>
@@ -43,7 +53,7 @@ import Base from "../../layouts/Base.astro";
       </a>
 
       <!-- Contact -->
-      <a class="card" href="/private/contact/">
+      <a x-data="cardTilt" class="card" href="/private/contact/">
         <div class="card-top">
           <div class="card-meta">
             <span class="card-tag">Direct Mail</span>
