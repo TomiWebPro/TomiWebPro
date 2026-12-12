@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "locale": "en",
+    "note": "English locale for Tomi's Marital Status & Compatibility Dossier."
+  },
+  "ui": {
+    "siteTitle": "Marital Status & Compatibility",
+    "siteSubtitle": "A candid dossier on Tomi's relationship status and lifestyle compatibility.",
+    "statusBadge": "Status: Untaken • 0 Past Relationships",
+    "startButton": "See How Compatible You Are With Tomi →",
+    "friendStartButton": "Friendship Only Route 🤝",
+    "introTitle": "Tomi is Untaken — Are You the Love of His Life? 💛",
+    "introBody": "Currently single with zero past relationships. This questionnaire evaluates genuine daily rhythms, lifestyle expectations, communication styles, and shared values. Answer honestly — no trick questions, just transparent chemistry!",
+    "introOk": "See How Compatible You Are With Tomi →",
+    "friendNote": "Looking only for friendship? 🤝 If you simply want to connect as friends, study partners, or fellow builders, head over to the friends page!",
+    "friendButton": "Connect as Friends 🤝",
+    "next": "Next ➜",
+    "back": "⬅ Back",
+    "skip": "Skip this question 🤍",
+    "progressLabel": "completed",
+    "sectionGateTitle": "Thank you for sharing openly 💛",
+    "sectionGateBody": "Based on our core criteria, we might not be the most compatible romantic match at this time. We truly appreciate your time and wish you the best!",
+    "resultHighTitle": "💖 Wonderful Compatibility Match! 💖",
+    "resultHighBody": "You achieved an exceptionally high compatibility score! If you'd like to get to know Tomi better or become his girlfriend, leave a note below.",
+    "resultLowTitle": "🌷 Thank you for completing the journey! 🌷",
+    "resultLowBody": "Life is full of wonderful surprises. If you still feel a strong spark, feel free to send a note with your result PDF!",
+    "contactEmailLabel": "Tomi's Direct Email",
+    "downloadPdf": "Download My Result (PDF) 📄",
+    "gdprNotice": "Privacy notice: Your answers and PDF will only be sent directly to TomiWebPro@gmail.com upon clicking send. Your data is never sold or shared.",
+    "gdprConfirm": "I understand and agree ✅",
+    "sendButton": "Send Note to Tomi 💌",
+    "messagePlaceholder": "Introduce yourself! What made you curious, and what are you passionate about? 💭",
+    "namePlaceholder": "Your name 🌸",
+    "contactPlaceholder": "Your contact (email / WeChat / Telegram) 📧",
+    "includeAnswers": "Include all my quiz answers with the message (recommended) 📋",
+    "attachLabel": "Attach a file if you like (PDF only, up to 25MB) 📎",
+    "wordsLeft": "words left"
+  }
+}

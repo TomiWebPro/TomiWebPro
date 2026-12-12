@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/base",
+  "include": [".astro/types.d.ts", "src/pages/**/*", "src/layouts/**/*", "src/components/**/*", "src/scripts/**/*", "src/env.d.ts"],
+  "exclude": ["site", "node_modules"]
+}

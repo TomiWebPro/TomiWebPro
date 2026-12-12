@@ -1,0 +1,25 @@
+{
+  "name": "tomiweb-pro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:layout": "node tests/no-shift.mjs",
+    "test:visual": "node tests/golden.mjs",
+    "test:visual:update": "node tests/golden.mjs --update"
+  },
+  "dependencies": {
+    "alpinejs": "^3.15.0",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.9.3"
+  }
+}

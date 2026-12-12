@@ -1,0 +1,38 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  nav: string;
+  headerContainer: string;
+  footerContainer: string;
+  footerExtra?: string;
+  unlisted?: boolean;
+  spatial?: boolean;
+  timeline?: boolean;
+}
+const { title, description, nav, headerContainer, footerContainer, footerExtra, unlisted, spatial, timeline } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  {unlisted && <meta name="robots" content="noindex, nofollow">}
+</head>
+<body x-data="siteNav">
+  <Header nav={nav} headerContainer={headerContainer} />
+  <slot />
+  <Footer footerContainer={footerContainer} footerExtra={footerExtra} />
+  {spatial && <script is:inline src="/assets/js/spatial-engine.js"></script>}
+  {spatial && <script is:inline>SpatialEngine.prototype.initCardTilt = function () {};</script>}
+  {spatial && <script is:inline src="/assets/js/spatial-3d.js"></script>}
+  {timeline && <script is:inline src="/assets/js/timeline.js"></script>}
+  <script>import '../scripts/app.js';</script>
+</body>
+</html>

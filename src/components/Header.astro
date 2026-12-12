@@ -1,0 +1,23 @@
+---
+interface Props { nav: string; headerContainer: string }
+const { nav, headerContainer } = Astro.props;
+---
+  <header class="site-nav" x-on:click.outside="menuOpen = false">
+    <div class:list={[headerContainer, 'nav-inner']}>
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>tomiweb.pro</span>
+      </a>
+      <button class="nav-toggle" type="button" x-ref="navToggle" aria-controls="primary-nav" aria-expanded="false"
+        x-bind:aria-expanded="menuOpen.toString()" x-on:click="menuOpen = !menuOpen"
+        x-on:keydown.escape.window="if (menuOpen) { menuOpen = false; $refs.navToggle.focus(); }" x-text="menuOpen ? 'Close' : 'Menu'">Menu</button>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation" x-bind:class="{ 'is-open': menuOpen }">
+        <a href="/" aria-current={nav === 'home' ? 'page' : undefined}>Home</a>
+        <a href="/public/" aria-current={nav === 'projects' ? 'page' : undefined}>Projects</a>
+        <a href="/private/about/" aria-current={nav === 'about' ? 'page' : undefined}>About</a>
+        <a href="/private/blog/" aria-current={nav === 'blog' ? 'page' : undefined}>Blog</a>
+        <a href="/private/contact/" aria-current={nav === 'contact' ? 'page' : undefined}>Contact</a>
+        <a href="https://github.com/TomiWebPro" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/2.0">
+  <url><loc>https://tomiweb.pro/</loc></url>
+  <url><loc>https://tomiweb.pro/private/</loc></url>
+  <url><loc>https://tomiweb.pro/private/about/</loc></url>
+  <url><loc>https://tomiweb.pro/private/blog/</loc></url>
+  <url><loc>https://tomiweb.pro/private/blog/building-cognithor/</loc></url>
+  <url><loc>https://tomiweb.pro/private/blog/homelab-proxmox-k8s/</loc></url>
+  <url><loc>https://tomiweb.pro/private/blog/llm-bmc-orchestration/</loc></url>
+  <url><loc>https://tomiweb.pro/private/blog/stealthscale-mesh-networking/</loc></url>
+  <url><loc>https://tomiweb.pro/private/contact/</loc></url>
+  <url><loc>https://tomiweb.pro/public/</loc></url>
+  <url><loc>https://tomiweb.pro/public/activelearn-bypass/</loc></url>
+  <url><loc>https://tomiweb.pro/public/audioeq/</loc></url>
+  <url><loc>https://tomiweb.pro/public/cognithor/</loc></url>
+  <url><loc>https://tomiweb.pro/public/connection/</loc></url>
+  <url><loc>https://tomiweb.pro/public/connection/alex8791-cyber/</loc></url>
+  <url><loc>https://tomiweb.pro/public/ducklingbrowser/</loc></url>
+  <url><loc>https://tomiweb.pro/public/ects-tracker/</loc></url>
+  <url><loc>https://tomiweb.pro/public/german-noun-chooser/</loc></url>
+  <url><loc>https://tomiweb.pro/public/lmchess/</loc></url>
+  <url><loc>https://tomiweb.pro/public/niqe/</loc></url>
+  <url><loc>https://tomiweb.pro/public/openbmcui/</loc></url>
+  <url><loc>https://tomiweb.pro/public/opencode-scheduler/</loc></url>
+  <url><loc>https://tomiweb.pro/public/pchess/</loc></url>
+  <url><loc>https://tomiweb.pro/public/pixelquest/</loc></url>
+  <url><loc>https://tomiweb.pro/public/stealthscale/</loc></url>
+  <url><loc>https://tomiweb.pro/public/studyking/</loc></url>
+  <url><loc>https://tomiweb.pro/public/taskmanager-image/</loc></url>
+</urlset>
