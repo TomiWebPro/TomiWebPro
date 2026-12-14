@@ -3,4 +3,4 @@
 - 🌱 I’m currently learning Python, Blender and UE5
 - 📫 You can reach me by the E-mail: TomiWebPro@gmail.com
 - Please do not reach me on financial proposes, I only do stuff like this for fun.
-- TomiWebPro
+- My website is tomiweb.pro
