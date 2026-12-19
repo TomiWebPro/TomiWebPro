@@ -48,6 +48,9 @@ def main():
             if not target.exists():
                 errors.append(f'{rel}: broken link {h}')
         for m in VISIBLE_RE.finditer(text):
+            # StudyKing discusses private tutoring, unrelated to portfolio navigation.
+            if rel.parts[:2] == ("public", "studyking") and "Private tutoring" in m.group(1):
+                continue
             errors.append(f'{rel}: visible Public/Private text: {m.group(1).strip()[:60]}')
         if CDN_RE.search(text):
             errors.append(f'{rel}: external CDN script/link found')

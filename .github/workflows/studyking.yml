@@ -1,0 +1,42 @@
+name: Sync StudyKing website
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+concurrency: studyking-sync
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update the website revision and check production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=repos/TomiWebPro/StudyKing
+          commit=$(gh api "$repo/commits/master" --jq .sha)
+          tree=$(gh api "$repo/git/trees/$commit" --jq '.tree[] | select(.path=="website" and .type=="tree") | .sha')
+          [[ "$commit" =~ ^[0-9a-f]{40}$ && "$tree" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$(sed -n '2p' studyking.lock)" != "$tree" ]]; then
+            printf '%s\n%s\n' "$commit" "$tree" > studyking.lock
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update StudyKing website to $commit" -- studyking.lock
+            git push origin HEAD:main
+          fi
+          for attempt in {1..15}; do
+            live=$(curl --max-time 10 -fsSL "https://tomiweb.pro/public/studyking/source.txt?check=$GITHUB_RUN_ID-$attempt" || true)
+            if [[ "$live" == "$tree" ]]; then
+              echo "Live website matches $tree"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Production is behind StudyKing master (expected website tree $tree)"
+          exit 1

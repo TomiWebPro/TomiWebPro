@@ -47,3 +47,17 @@ compatibility wrapper for `npm run build`. Wrangler continues to serve `./site`.
   behavior, the existing CV print rules, and the standalone compatibility app.
 - Keep the warm blonde theme, natural navigation labels, English copy, verified
   profile data, and existing privacy rules. The root `README.md` is frozen.
+
+## StudyKing demo
+
+Edit the demo in TomiWebPro/StudyKing on master under website/. The portfolio
+page lives at src/pages/public/project/studyking/index.astro. Use npm run build
+and npm run preview to see both. The build needs Git and network access.
+
+The Sync StudyKing website action checks master every 15 minutes or on manual
+dispatch. It updates studyking.lock (commit and website tree) only when that
+directory changes. The push triggers Workers Builds. The Astro integration
+builds the pinned website in a temporary directory, mounts it at
+/public/studyking/ and records the tree in source.txt. CI checks the live tree
+after allowing time for deployment. If it fails, check Workers Builds and
+rerun the workflow after deployment.

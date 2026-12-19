@@ -92,7 +92,7 @@ class TimelineComponent {
         details: 'Built right after completing IB examinations to test how LLMs can dynamically scaffold STEM concepts, offering diagnostic problem sets and adaptive remediation loops at zero marginal cost.',
         tags: ['Python', 'FastAPI', 'LLM Tutoring', 'Adaptive Graphs'],
         links: [
-          { text: 'Project Head Page →', url: '/public/studyking/' },
+          { text: 'Project Head Page →', url: '/public/project/studyking/' },
           { text: 'Wiki Context →', url: '/private/about/#studyking-origin' }
         ]
       },
