@@ -1,0 +1,50 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+<Base title={"Layerbrief — 3D Print Quote Requests — tomiweb.pro"} description={"Layerbrief: customers preview their STL in the browser, configure material and quantity, and send a complete print request by email. No uploads."} nav={"projects"} headerContainer={"container-wide"} footerContainer={"container"} footerExtra={""}>
+<main class="container">
+    <div class="project-head-hero">
+      <div style="margin-bottom: 0.75rem;">
+        <a href="/public/" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-secondary);">← Back to Projects</a>
+      </div>
+
+      <div class="card-meta" style="margin-top: 0.5rem;">
+        <span class="card-tag">3D Printing Tool</span>
+        <span class="card-date">Dec 2026</span>
+      </div>
+
+      <h1 style="margin: 0.5rem 0 0.75rem; font-size: 2.75rem;">Layerbrief</h1>
+      <p class="lead" style="margin-bottom: 1.5rem;">
+        Software for 3D printing businesses: customers preview their model, configure materials, estimate prices and prepare quote requests — in one page, before anyone touches email.
+      </p>
+
+      <div class="project-links-bar">
+        <a class="btn btn-primary" href="https://tomiwebpro.github.io/layerbrief/" target="_blank" rel="noopener noreferrer">Open Layerbrief ↗</a>
+        <a class="btn btn-primary" href="https://github.com/TomiWebPro/layerbrief" target="_blank" rel="noopener noreferrer">GitHub: TomiWebPro/layerbrief ↗</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>How it works</h2>
+      <p>
+        Most print shops quote from email threads: the customer sends an STL, then the shop asks for dimensions, material, colour, infill and deadline. Layerbrief collects all of that up front.
+      </p>
+      <ul>
+        <li><strong>Preview:</strong> the customer rotates their STL in the browser and checks the size in millimetres — no upload, the file never leaves their device.</li>
+        <li><strong>Configure:</strong> material, colour, layer height, infill, quantity and deadline in one consistent brief.</li>
+        <li><strong>Estimate:</strong> a rough price from the shop's rates. The shop still reviews every part and confirms the final quote.</li>
+        <li><strong>Request:</strong> a prefilled email draft to the shop inbox. The customer attaches the STL themselves and hits send.</li>
+      </ul>
+      <p>
+        It is a single standalone HTML page a shop can host on its own site. No backend, no accounts, no uploads.
+      </p>
+    </section>
+
+    <section>
+      <h2>Try it</h2>
+      <p>
+        <a href="https://tomiwebpro.github.io/layerbrief/" target="_blank" rel="noopener noreferrer">Open the live application ↗</a> — load an STL (up to 10 MB, millimetres), configure the print, and prepare a request. A built-in sample model is there if you have no file handy. The <a href="https://tomiwebpro.github.io/layerbrief/Layerbrief-Demo.mp4" target="_blank" rel="noopener noreferrer">demo video</a> and <a href="https://tomiwebpro.github.io/layerbrief/Layerbrief-Demo.pdf" target="_blank" rel="noopener noreferrer">one-page overview (PDF)</a> show the workflow in under a minute.
+      </p>
+    </section>
+  </main>
+</Base>
