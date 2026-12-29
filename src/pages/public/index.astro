@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 ---
 <Base title={"Projects — Tomi Yang (TomiWebPro)"} description={"All open-source projects, system architectures, and tools built by Tomi Yang (TomiWebPro)."} nav={"projects"} headerContainer={"container-wide"} footerContainer={"container-wide"} footerExtra={""} timeline={true}>
 <main x-data="projectFilters" class="container-wide" style="padding-top: 3.5rem; padding-bottom: 5rem;">
-    <div class="editorial-eyebrow">Open-Source Registry • 16 Projects</div>
+    <div class="editorial-eyebrow">Open-Source Registry • 17 Projects</div>
     <h1 style="margin-bottom: 0.5rem;">Projects &amp; Architectures</h1>
     <p class="lead" style="max-width: 44rem;">
       A comprehensive index of open-source software, agent frameworks, networking protocols, and developer utilities. Each project functions as a standalone head repository.
@@ -13,14 +13,35 @@ import Base from "../../layouts/Base.astro";
 
     <!-- Filter Buttons -->
     <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All (16)</button>
+      <button class="filter-btn active" data-filter="all">All (17)</button>
       <button class="filter-btn" data-filter="ai">AI &amp; Agents (5)</button>
       <button class="filter-btn" data-filter="systems">Systems &amp; Networking (2)</button>
-      <button class="filter-btn" data-filter="tools">Applied Software &amp; Tools (9)</button>
+      <button class="filter-btn" data-filter="tools">Applied Software &amp; Tools (10)</button>
     </div>
 
     <!-- Project registry (newest first) -->
     <div class="cards-grid">
+            <!-- 0. CallHarbor Sound -->
+      <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/callharbor-sound/">
+        <div class="card-top">
+          <div class="card-meta">
+            <span class="card-tag">Missed-Call Assistant</span>
+            <span class="card-date">Dec 2026</span>
+          </div>
+          <div class="card-title">
+            <span>CallHarbor Sound</span>
+            <span class="card-arrow">→</span>
+          </div>
+          <p class="card-desc">
+            Miss the call, keep the lead: a missed call becomes a clear callback request for trades and service teams.
+          </p>
+        </div>
+        <div class="card-bottom">
+          <span class="tech-chip">HTML</span>
+          <span class="tech-chip">Vanilla JS</span>
+          <span class="tech-chip">Video</span>
+        </div>
+      </a>
             <!-- 0. Layerbrief -->
       <a x-data="cardTilt" class="card project-item" data-category="tools" href="/public/layerbrief/">
         <div class="card-top">
